@@ -2,17 +2,29 @@
 BIC Model Selection Script
 This script performs forward stepwise feature selection using
 BIC (Bayesian Information Criterion) to find an optimal model
-for predicting insurer cost (cost_claims_year).
+for predicting insurer cost (cost_claims_year) and calculates
+its prediction error.
 """
 import pandas as pd
 import statsmodels.api as sm
 import sys
+import numpy as np # <-- ADDED THIS IMPORT
 from pathlib import Path
 
+# --- ADDED THIS IMPORT ---
+try:
+    from sklearn.metrics import mean_squared_error
+except ImportError:
+    print("Error: Could not import sklearn.metrics. Please ensure scikit-learn is installed.")
+    sys.exit(1)
+# --- END OF ADDED IMPORT ---
+
+
+# --- Add Project Root to sys.path to allow for src imports ---
 ROOT_DIR = str(Path(__file__).resolve().parents[2])
 if ROOT_DIR not in sys.path:
     sys.path.append(ROOT_DIR)
-# End of sys.path modification
+# --- End of sys.path modification ---
 
 try:
     from src.functions.engineering import engineering
@@ -26,14 +38,13 @@ except ImportError as e:
 def perform_bic_selection(X, y):
     """
     Performs forward stepwise selection using BIC on a GLM.
-    We use a Tweedie GLM for modeling zero-inflated, positive cost data.
+    ... (rest of the docstring) ...
     """
     print("\n--- Starting BIC Forward Stepwise Selection ---")
     
     included_features = []
     all_features = list(X.columns)
     
-    # model that only has an intercept (a constant)
     X_const = sm.add_constant(pd.DataFrame(index=X.index), prepend=True)
     try:
         baseline_model = sm.GLM(y, X_const, family=sm.families.Tweedie(link=sm.families.links.log())).fit()
@@ -75,7 +86,7 @@ def perform_bic_selection(X, y):
         if feature_to_add:
             current_bic = best_bic_this_step
             included_features.append(feature_to_add)
-            best_model_results = best_model_results_this_step # Update the best model
+            best_model_results = best_model_results_this_step
             print(f"✅ ADDED: '{feature_to_add}' | New Model BIC: {current_bic:,.2f}")
         else:
             print("\n--- No feature addition improved BIC. Stopping selection. ---")
@@ -92,28 +103,54 @@ def main():
     """
     print("--- Starting Modeling Process ---")
     
-    # Load base data from the web
+    # 1. Load base data from the web
     print("Step 1: Loading base data via engineering()...")
     base_df = engineering()
     if base_df is None or base_df.empty:
         print("❌ Failed to load base data. Exiting.")
         return
 
-    # Apply shared preprocessing
+    # 2. Apply shared preprocessing
     print("Step 2: Applying shared preprocessing...")
-    X_processed_df, y_target = preprocess_data_for_modeling(base_df, target_column='cost_claims_year')
+    # --- THIS IS THE CHANGE ---
+    # Now we get all 4 data sets back
+    X_train, X_test, y_train, y_test = preprocess_data_for_modeling(base_df, target_column='cost_claims_year')
     
-    if X_processed_df is None or X_processed_df.empty or y_target.empty:
+    if X_train is None or X_train.empty or y_train.empty:
         print("❌ Preprocessing failed or resulted in empty data. Exiting.")
         return
         
-    # Perform BIC selection
+    # 3. Perform BIC selection (using only training data)
     print("Step 3: Running BIC stepwise selection...")
-    selected_features, final_model_results = perform_bic_selection(X_processed_df, y_target)
+    selected_features, final_model_results = perform_bic_selection(X_train, y_train)
     
     if final_model_results:
         print("\n--- Final Model Summary (based on BIC) ---")
         print(final_model_results.summary())
+        
+        # --- NEW SECTION: CALCULATE PREDICTION ERROR ---
+        print("\n--- Prediction Error (on Test Data) ---")
+        
+        # 1. Prepare the test data: filter for selected features and add intercept
+        X_test_selected = X_test[selected_features]
+        X_test_with_const = sm.add_constant(X_test_selected, prepend=True)
+        
+        # 2. Make predictions on the test data
+        try:
+            y_pred = final_model_results.predict(X_test_with_const)
+            
+            # 3. Calculate the quadratic errors
+            mse = mean_squared_error(y_test, y_pred)
+            rmse = np.sqrt(mse)
+            
+            print(f"Mean Squared Error (MSE): {mse:,.2f}")
+            print(f"Root Mean Squared Error (RMSE): {rmse:,.2f}")
+            print(f"Mean cost_claims_year (for comparison): {y_test.mean():,.2f}")
+
+        except Exception as e:
+            print(f"Error during prediction on test set: {e}")
+        # --- END OF NEW SECTION ---
+
     else:
         print("BIC selection did not find a final model.")
 
