@@ -276,14 +276,6 @@ Published on July 30, 2024, by Josep Lledo and Jose M. Pavià.
 
 ```text
 
-
-├── data/
-│   ├── raw/                # Raw data
-│   │   └── Motor_vehicle_insurance_data.csv
-│   └── processed/          # Processed data
-│       └── new_motor_vehicle_insurance_data.csv
-├── docs/
-│   └── flow.jpeg 
 ├── src/
 │   ├── main.py             # Streamlit entry point
 │   └── functions/
@@ -310,18 +302,13 @@ Published on July 30, 2024, by Josep Lledo and Jose M. Pavià.
 │   ├── test_search_by_type_and_power.py  # Fix Ruff style issues
 │   ├── test_search_by_vehicle_type.py  # Fix Ruff style issues
 │   └── test_variable_analysis.py       # Fix Ruff style issues
-├── .dockerignore
-├── .editorconfig
 ├── .gitignore
 ├── .gitlab-ci.yml
+├── .pre-commit-config.yaml
 ├── .python-version
-├── Dockerfile
-├── README.Docker.md
 ├── README.md
-├── compose.yaml
 ├── pyproject.toml
-├── requirements.txt
-└── uv.lock
+└── uv.lockgit b
 
 ```
 
