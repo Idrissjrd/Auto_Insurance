@@ -34,7 +34,7 @@ Published on July 30, 2024, by Josep Lledo and Jose M. Pavià.
 
 | **Variable**            | **Description** |
 |--------------------------|-----------------|
-| `id`                    | Unique customer identifier. |
+| `id`                    | Unique customer ID. |
 | `date_start_contract`   | Start date of the insurance contract. |
 | `date_last_renewal`     | Date of the last contract renewal. |
 | `date_next_renewal`     | Scheduled date for the next renewal. |
