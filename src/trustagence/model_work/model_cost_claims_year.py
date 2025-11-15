@@ -50,3 +50,9 @@ def main():
     joblib.dump(clf, MODELS_DOCS_DIR / "claim_classifier.joblib")
     joblib.dump(reg_lasso, MODELS_DOCS_DIR / "severity_lasso.joblib")
     print("✅ Models saved in:", MODELS_DOCS_DIR)
+
+
+# 🚀 Bloc d’exécution
+if __name__ == "__main__":
+    main()
+
