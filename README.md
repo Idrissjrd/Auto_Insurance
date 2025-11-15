@@ -101,7 +101,7 @@ Published on July 30, 2024, by Josep Lledo and Jose M. Pavià.
 
 ## Flowchart
 
-![Flow](docs/flow.jpeg)
+![Flow](docs/flow.png)
 
 ## Project Structure
 
@@ -173,4 +173,3 @@ The pipeline is defined in .gitlab-ci.yml
 - Rezi Sabashvilli: Data Scientist (Developer)
 - Idriss Jordan: Interface Designer (Developer)
 - Cherfatou Koudou kimba: Data Analyst (Developer)
-
