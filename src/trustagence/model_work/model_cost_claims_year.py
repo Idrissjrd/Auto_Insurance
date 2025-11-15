@@ -91,6 +91,9 @@ def main():
     print(f"Data loaded: {df.shape}")
 
     # 2️⃣ Preprocessing
+    result = preprocess_data_for_modeling(df, target_column=TARGET)
+    print("Résultat preprocess_data_for_modeling:", type(result), len(result) if hasattr(result, "__len__") else result)
+
     X_all, y_all = preprocess_data_for_modeling(df, target_column=TARGET)
     if X_all is None or y_all is None:
         print("❌ Preprocessing failed. Exiting.")
