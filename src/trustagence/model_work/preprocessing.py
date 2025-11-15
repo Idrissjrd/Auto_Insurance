@@ -26,13 +26,21 @@ def preprocess_data_for_modeling(
 ):
     """
     Performs full data preprocessing for modeling.
-    ... (rest of docstring) ...
+    - Cleans data
+    - Creates features (e.g., ages)
+    - Handles missing values (imputation)
+    - Encodes categorical variables
+    - Scales numerical variables
+    - Splits data into training and testing sets
+
+    Returns: (X_train_final, X_test_final, y_train, y_test, preprocessor, all_feature_names) on success
     """
     try:
         print(f"Starting preprocessing. Original shape: {df.shape}")
 
         df_processed = df.copy()
 
+        # ... (Feature Creation code is all correct) ...
         
         # Creating Driver_Age
         if "date_birth" in df_processed.columns:
@@ -62,31 +70,43 @@ def preprocess_data_for_modeling(
 
         print(f"Shape after feature creation: {df_processed.shape}")
 
-        # assigning and cleaning the target variable
+        # --- 1. Assign and Clean the target variable (y) FIRST ---
         if target_column not in df_processed.columns:
             print(f"Error: Target column '{target_column}' not found.")
             return pd.DataFrame(), pd.DataFrame(), pd.Series(), pd.Series(), None, []
         
+        # Drop rows where the target (e.g., 'lapse') is missing
         original_count = len(df_processed)
         df_processed.dropna(subset=[target_column], inplace=True)
         print(f"Dropped {original_count - len(df_processed)} rows with missing target '{target_column}'.")
 
+        # Force 'lapse' to binary (0 or 1)
         if target_column == 'lapse':
             print("Forcing 'lapse' column to binary (0 = Active, 1 = Lapsed)...")
             df_processed[target_column] = df_processed[target_column].apply(lambda x: 1 if x > 0 else 0)
             print(f"New unique values in 'lapse': {df_processed[target_column].unique()}")
-       
+        
         y = df_processed[target_column]
 
-        # Defining all columns to drop from the feature set (X)
+        # --- 2. Define ALL columns to drop from the feature set (X) ---
         cols_to_drop = [
             "id", "date_start_contract", "date_last_renewal",
             "date_next_renewal", "date_birth", "date_driving_licence",
             "date_lapse", "year_matriculation",
+            # Drop all potential targets/outcomes
             "premium", "n_claims_year", "cost_claims_year", "lapse",
         ]
 
-        # Creating X by dropping these columns
+        # --- THIS IS THE FIX ---
+        # If we are predicting COST or CLAIM PROBABILITY, we MUST also drop
+        # 'history' variables to prevent data leakage.
+        # But for PREMIUM or LAPSE, we KEEP them as predictors.
+        if target_column == 'cost_claims_year' or target_column == 'had_a_claim':
+            print("Target is cost-related. Dropping 'history' features to prevent leakage.")
+            cols_to_drop.extend(['n_claims_history', 'r_claims_history'])
+        # --- END OF FIX ---
+
+        # 3. Create X by dropping these columns
         X = df_processed.drop(
             columns=[col for col in cols_to_drop if col in df_processed.columns],
             errors="ignore",
