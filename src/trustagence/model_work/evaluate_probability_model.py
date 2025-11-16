@@ -25,11 +25,11 @@ from sklearn.metrics import (  # type: ignore
     confusion_matrix,
 )
 
-# --- Add Project Root to sys.path ---
+# Add Project Root to sys.path 
 ROOT_DIR = Path(__file__).resolve().parents[3]
 if str(ROOT_DIR) not in sys.path:
     sys.path.append(str(ROOT_DIR))
-# --- End of sys.path modification ---
+# End of sys.path modification 
 
 try:
     from trustagence.engineering.engineering import engineering
@@ -40,7 +40,7 @@ except ImportError as e:
     print(f"Error: Could not import necessary modules. {e}")
     sys.exit(1)
 
-# Les 14 features du modèle PREMIUM (bon point de départ)
+
 FINAL_FEATURES = [
     "n_doors_0",
     "vehicle_age",
@@ -65,24 +65,23 @@ def evaluate_probability_model() -> None:
     """
     print("--- Starting PROBABILITY Model Evaluation ---")
 
-    # 1. Load data
+    # Load data
     print("Step 1: Loading base data...")
     base_df = engineering()
     if base_df is None or base_df.empty:
         print("❌ Failed to load base data.")
         return
 
-    # 2. CRÉER LA NOUVELLE CIBLE (y)
-    # Notre cible n'est plus 'cost_claims_year', mais 'had_claim' (1 ou 0)
+    
     print("Step 2: Creating new target variable 'had_claim'...")
     base_df["had_claim"] = (base_df["n_claims_year"] > 0).astype(int)
 
-    # S'assurer que les features de risque ne sont pas utilisées pour tricher
+
     base_df = base_df.drop(
         columns=["n_claims_history", "r_claims_history"], errors="ignore"
     )
 
-    # 3. Preprocess and split
+    # Preprocess and split
     print("Step 3: Preprocessing and splitting data (80% Train / 20% Test)...")
     (
         X_train,
@@ -99,7 +98,7 @@ def evaluate_probability_model() -> None:
         print("❌ Preprocessing failed.")
         return
 
-    # 4. Assign feature names
+    # Assign feature names
     X_train.columns = all_feature_names
     X_test.columns = all_feature_names
 
@@ -115,9 +114,9 @@ def evaluate_probability_model() -> None:
     X_train_with_const = sm.add_constant(X_train_final, prepend=True)
     X_test_with_const = sm.add_constant(X_test_final, prepend=True)
 
-    # 5. Train Logistic Regression model
+    # Train Logistic Regression model
     print(f"Step 5: Training GLM (Binomial) model on {len(X_train_with_const)} rows...")
-    # Binomial (ou "Logit") est le standard pour prédire OUI/NON
+
     model = sm.GLM(
         y_train,
         X_train_with_const,
@@ -127,22 +126,19 @@ def evaluate_probability_model() -> None:
     print("✅ Model training complete.")
     print(results.summary())
 
-    # 6. Make predictions ON TEST DATA
+    # Make predictions ON TEST DATA
     print(
         f"\nStep 6: Making predictions on {len(X_test_with_const)} unseen test rows..."
     )
-    # Le modèle prédit la probabilité (entre 0.0 et 1.0)
+    
     y_probabilities = results.predict(X_test_with_const)
 
-    # --- DÉBUT DE LA CORRECTION : CALIBRAGE DU SEUIL ---
-    # Un seuil de 0.5 est mauvais pour les données déséquilibrées.
-    # Nous allons fixer le seuil pour qu'il corresponde à la proportion réelle de 'Oui'
+   
 
-    # proportion_de_oui = 0.1853 (soit 18.53%)
+    
     proportion_de_oui = y_test.mean()
 
-    # 100 - 18.53 = 81.47. On cherche le 81.47e percentile.
-    # C'est la probabilité au-dessus de laquelle se trouvent les 18.53% les plus risqués
+   
     seuil_calibre = np.percentile(y_probabilities, 100 - (proportion_de_oui * 100))
 
     print("\nSeuil de décision par défaut (naïf) : 0.5")
@@ -150,15 +146,15 @@ def evaluate_probability_model() -> None:
         f"Seuil de décision calibré (basé sur {proportion_de_oui:.2%}) : {seuil_calibre:.4f}"
     )
 
-    # On convertit la probabilité en décision (0 ou 1) avec le NOUVEAU seuil
+    
     y_pred = (y_probabilities > seuil_calibre).astype(int)
-    # --- FIN DE LA CORRECTION ---
+    
 
-    # 7. Calculate metrics
+    # Calculate metrics
     accuracy = accuracy_score(y_test, y_pred)
     precision = precision_score(y_test, y_pred)
     recall = recall_score(y_test, y_pred)
-    auc = roc_auc_score(y_test, y_probabilities)  # AUC utilise les probas !
+    auc = roc_auc_score(y_test, y_probabilities)  
 
     print("\n--- 📊 RÉSULTATS D'ÉVALUATION (sur données Test) ---")
     print(

@@ -18,11 +18,11 @@ import joblib  # type: ignore
 import pandas as pd
 import statsmodels.api as sm  # type: ignore
 
-# --- Add Project Root to sys.path ---
+
 ROOT_DIR = Path(__file__).resolve().parents[3]
 if str(ROOT_DIR) not in sys.path:
     sys.path.append(str(ROOT_DIR))
-# --- End of sys.path modification ---
+
 
 try:
     from trustagence.engineering.engineering import engineering
@@ -33,7 +33,7 @@ except ImportError as e:
     print(f"Error: Could not import necessary modules. {e}")
     sys.exit(1)
 
-# Les 14 features stables du modèle Premium
+
 FINAL_FEATURES = [
     "n_doors_0",
     "vehicle_age",
@@ -63,31 +63,29 @@ def train_and_save_probability_model() -> None:
     """
     print("--- Starting Final PROBABILITY Model Training ---")
 
-    # 1. Load data
+    # Load data
     print("Step 1: Loading base data...")
     base_df = engineering()
     if base_df is None or base_df.empty:
         print("❌ Failed to load base data.")
         return
 
-    # 2. CRÉER LA CIBLE (y) ET NETTOYER LES FEATURES
+    
     print("Step 2: Creating target 'had_claim' and removing leaks...")
     base_df["had_claim"] = (base_df["n_claims_year"] > 0).astype(int)
 
-    # --- CORRECTION DÉFINITIVE ---
-    # Nous enlevons les "fuites de données" AVANT d'appeler le préprocesseur.
-    # Le préprocesseur ne doit jamais voir les colonnes que l'utilisateur ne peut pas fournir.
+    
     cols_to_remove_manually = [
         "n_claims_history",
         "r_claims_history",
         "cost_claims_year",
         "n_claims_year",
-        "premium",  # Le premium n'est pas une feature
+        "premium",  
     ]
     base_df_cleaned = base_df.drop(columns=cols_to_remove_manually, errors="ignore")
-    # --- FIN DE LA CORRECTION ---
+    
 
-    # 3. Preprocess 100% of data
+    # Preprocess 100% of data
     print("Step 3: Preprocessing 100% of data...")
     (
         X_train,
@@ -120,7 +118,7 @@ def train_and_save_probability_model() -> None:
     X_final = X_full[FINAL_FEATURES]
     X_final_with_const = sm.add_constant(X_final, prepend=True)
 
-    # 4. Train final GLM (Binomial / Logistic) model
+    # Train final GLM (Binomial / Logistic) model
     print(f"Step 5: Training final GLM (Binomial) model on {len(X_final)} rows...")
     final_model = sm.GLM(
         y_full,
@@ -132,11 +130,11 @@ def train_and_save_probability_model() -> None:
     print("✅ Model training complete.")
     print(final_model_results.summary())
 
-    # 5. Saving the preprocessor and the model
+    # Saving the preprocessor and the model
     print("\nStep 6: Saving model and preprocessor to disk...")
     (ROOT_DIR / "models").mkdir(exist_ok=True)
 
-    # Ce préprocesseur est maintenant "propre"
+    
     joblib.dump(preprocessor, PREPROCESSOR_PATH)
     print(f"✅ Preprocessor saved to: {PREPROCESSOR_PATH}")
 

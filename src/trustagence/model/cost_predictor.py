@@ -75,7 +75,7 @@ def cost_predictor() -> None:
     """
     preprocessor, model, expected_features = load_cost_models()
 
-    # --- CORRECTION: Title updated ---
+    # CORRECTION: Title updated
     st.title("Claim Probability Predictor")
     st.markdown(
         "Estimate the **probability that a profile will have a claim** during the year."
@@ -88,7 +88,7 @@ def cost_predictor() -> None:
         )
         return
 
-    # --- Prediction Form ---
+    # Prediction Form 
     with st.form("prediction_form_cost"):
         st.subheader("Vehicle")
         col1, col2 = st.columns(2)
@@ -138,7 +138,7 @@ def cost_predictor() -> None:
     if not submit:
         return
 
-    # --- Build Input DataFrame ---
+    # Build Input DataFrame 
     # These values are placeholders for features not in the form
     df = pd.DataFrame(
         {
@@ -165,7 +165,7 @@ def cost_predictor() -> None:
         }
     )
 
-    # --- Preprocess ---
+    # Preprocess 
     X_processed = preprocessor.transform(df)
 
     num_features = preprocessor.named_transformers_["num"].feature_names_in_
@@ -184,7 +184,7 @@ def cost_predictor() -> None:
         if col in X_df_sm.columns:
             X_final[col] = X_df_sm[col].values
 
-    # --- Predict ---
+    # Predict 
     try:
         probability = model.predict(X_final)
         prob_percent = probability[0] * 100

@@ -89,7 +89,7 @@ def main():
 
     # preprocessing
     print("Step 2: Applying shared preprocessing...")
-    # This uses the same, unmodified preprocessing script
+
     X_train, X_test, y_train, y_test, preprocessor, all_features = \
         preprocess_data_for_modeling(base_df, target_column='lapse')
     

@@ -1,3 +1,7 @@
+"""
+This module implements a Streamlit web page for predicting
+"""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -8,7 +12,7 @@ import statsmodels.api as sm  # type: ignore
 import streamlit as st
 
 
-# --- Define paths ---
+# Define paths 
 HERE = Path(__file__).resolve()
 ROOT_DIR = HERE.parents[3]
 MODELS_DIR = ROOT_DIR / "src" / "trustagence" / "models_docs"
@@ -18,7 +22,7 @@ MODEL_PATH = MODELS_DIR / "premium_model.pkl"
 FEATURES_PATH = MODELS_DIR / "premium_model_features.json"
 
 
-# --- Model Loading ---
+# Model Loading 
 @st.cache_resource
 def load_premium_models() -> tuple:
     """
@@ -82,7 +86,7 @@ def premium_predictor() -> None:
                 "Vehicle Age (years)", min_value=0, max_value=40, value=5
             )
 
-            # --- CORRECTION 1 ---
+            # CORRECTION 1 
             type_risk = st.selectbox(
                 "Vehicle Type",
                 options=[1, 2, 3, 4],
@@ -93,14 +97,14 @@ def premium_predictor() -> None:
                     4: "Agricultural",
                 }.get(x, str(x)),
             )
-            # --- END CORRECTION 1 ---
+            # END CORRECTION 1 
 
         with col2:
             power = st.number_input(
                 "Horsepower (hp)", min_value=40, max_value=500, value=110
             )
 
-            # --- CORRECTION 2 ---
+            # CORRECTION 2 
             type_fuel = st.selectbox(
                 "Fuel Type",
                 options=[1, 2, 0],
@@ -108,7 +112,7 @@ def premium_predictor() -> None:
                     x, str(x)
                 ),
             )
-            # --- END CORRECTION 2 ---
+            # END CORRECTION 2 
 
             n_doors = st.selectbox(
                 "Number of Doors",
@@ -152,7 +156,7 @@ def premium_predictor() -> None:
 
         submit_button = st.form_submit_button(label="Estimate My Premium")
 
-    # --- Prediction Logic ---
+    # Prediction Logic 
     if submit_button:
         input_data = pd.DataFrame(
             {

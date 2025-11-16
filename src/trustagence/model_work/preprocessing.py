@@ -40,7 +40,7 @@ def preprocess_data_for_modeling(
 
         df_processed = df.copy()
 
-        # ... (Feature Creation code is all correct) ...
+    
         
         # Creating Driver_Age
         if "date_birth" in df_processed.columns:
@@ -70,7 +70,7 @@ def preprocess_data_for_modeling(
 
         print(f"Shape after feature creation: {df_processed.shape}")
 
-        # --- 1. Assign and Clean the target variable (y) FIRST ---
+        # 1. Assign and Clean the target variable (y) FIRST 
         if target_column not in df_processed.columns:
             print(f"Error: Target column '{target_column}' not found.")
             return pd.DataFrame(), pd.DataFrame(), pd.Series(), pd.Series(), None, []
@@ -88,23 +88,21 @@ def preprocess_data_for_modeling(
         
         y = df_processed[target_column]
 
-        # --- 2. Define ALL columns to drop from the feature set (X) ---
+        # 2. Define ALL columns to drop from the feature set (X)
         cols_to_drop = [
             "id", "date_start_contract", "date_last_renewal",
             "date_next_renewal", "date_birth", "date_driving_licence",
             "date_lapse", "year_matriculation",
-            # Drop all potential targets/outcomes
+            
             "premium", "n_claims_year", "cost_claims_year", "lapse",
         ]
 
-        # --- THIS IS THE FIX ---
-        # If we are predicting COST or CLAIM PROBABILITY, we MUST also drop
-        # 'history' variables to prevent data leakage.
-        # But for PREMIUM or LAPSE, we KEEP them as predictors.
+        
+        
         if target_column == 'cost_claims_year' or target_column == 'had_a_claim':
             print("Target is cost-related. Dropping 'history' features to prevent leakage.")
             cols_to_drop.extend(['n_claims_history', 'r_claims_history'])
-        # --- END OF FIX ---
+        
 
         # 3. Create X by dropping these columns
         X = df_processed.drop(
