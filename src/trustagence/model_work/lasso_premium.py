@@ -141,7 +141,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-<<<<<<< HEAD:src/functions/lasso.py
-
-=======
->>>>>>> origin/feature/churn-model:src/trustagence/model_work/lasso_premium.py
