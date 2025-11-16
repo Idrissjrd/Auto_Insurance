@@ -1,94 +1,106 @@
 """
-Streamlit Page: Probability Predictor (for Insurer)
-(Filename cost_predictor.py is kept for import compatibility)
+Streamlit Page: Expected Cost Predictor (for Insurer)
+This script loads the full two-part (Frequency-Severity) model
+to predict the expected annual cost for a client.
 """
 
 from __future__ import annotations
-
 from pathlib import Path
 
 import joblib  # type: ignore
 import pandas as pd
 import statsmodels.api as sm  # type: ignore
 import streamlit as st
+import numpy as np
+import json
 
-# --- Project paths ---
+
 HERE = Path(__file__).resolve()
-ROOT_DIR = HERE.parents[3]
-MODELS_DIR = ROOT_DIR / "src" / "trustagence" / "models_docs"
-SRC_DIR = ROOT_DIR / "src"
+ROOT_DIR = HERE.parents[3] 
+MODELS_DOCS_DIR = ROOT_DIR / "src" / "trustagence" / "models_docs"
 
-# --- Artifact Stems ---
-# We load the "cost" files which now contain
-# the PROBABILITY model
-MODEL_STEM = "cost_model"
-PREPROCESSOR_STEM = "cost_preprocessor"
-FEATURES_STEM = "cost_model_features"
+# Artifact Stems for the Two-Part Model 
+# 1. Frequency Model (Classifier)
+FREQ_MODEL_STEM = "claim_classifier_lightgbm"
+FREQ_PREPROCESSOR_STEM = "preprocessor_lightgbm" 
+FREQ_FEATURES_STEM = "cost_frequency_features"
+
+# 2. Severity Model (Regressor)
+SEV_MODEL_STEM = "severity_regressor_lightgbm"
+SEV_PREPROCESSOR_STEM = "preprocessor_lightgbm" 
+SEV_FEATURES_STEM = "cost_severity_features"
 
 
 @st.cache_resource
-def load_cost_models() -> tuple:
+def load_cost_models():
     """
-    Loads the probability model, preprocessor, and feature list.
+    Loads all components for the two-part cost model:
+    1. Frequency Model (Classifier)
+    2. Severity Model (Regressor)
+    3. The Preprocessor (shared)
     """
-    model_path = MODELS_DIR / f"{MODEL_STEM}.pkl"
-    prep_path = MODELS_DIR / f"{PREPROCESSOR_STEM}.joblib"
-    features_path = MODELS_DIR / f"{FEATURES_STEM}.json"
+    freq_model_path = MODELS_DOCS_DIR / f"{FREQ_MODEL_STEM}.joblib"
+    freq_prep_path = MODELS_DOCS_DIR / f"{FREQ_PREPROCESSOR_STEM}.joblib"
+    freq_features_path = MODELS_DOCS_DIR / f"{FREQ_FEATURES_STEM}.json"
+    
+    sev_model_path = MODELS_DOCS_DIR / f"{SEV_MODEL_STEM}.joblib"
+    
+    sev_features_path = MODELS_DOCS_DIR / f"{SEV_FEATURES_STEM}.json"
 
-    model = None
-    preprocessor = None
-    features = []
+    models = {}
+    
+    try:
+        # Load Frequency Model
+        models["freq_model"] = joblib.load(freq_model_path)
+        models["freq_preprocessor"] = joblib.load(freq_prep_path)
+        with open(freq_features_path, 'r') as f:
+            models["freq_features"] = json.load(f)
+            
+        # Load Severity Model
+        models["sev_model"] = joblib.load(sev_model_path)
+        # models["sev_preprocessor"] = joblib.load(sev_prep_path) # It's the same object
+        with open(sev_features_path, 'r') as f:
+            models["sev_features"] = json.load(f)
 
-    # Load Preprocessor
-    if prep_path.exists():
-        try:
-            preprocessor = joblib.load(prep_path)
-        except Exception as e:
-            st.error(f"❌ Preprocessor could not be loaded: {e}")
-    else:
-        st.error(f"❌ Preprocessor not found at {prep_path}")
+        return models
 
-    # Load Model
-    if model_path.exists():
-        try:
-            model = sm.load(model_path)
-        except Exception as e:
-            st.error(f"❌ Model could not be loaded: {e}")
-    else:
-        st.error(f"❌ Model not found at {model_path}")
+    except FileNotFoundError as e:
+        st.error(f"❌ Critical Error: Cost model file not found. Ensure training scripts have run. Missing: {e.filename}")
+        return None
+    except Exception as e:
+        st.error(f"❌ Error loading cost models: {e}")
+        return None
 
-    # Load Features
-    if features_path.exists():
-        try:
-            features = pd.read_json(features_path, typ="series").to_list()
-        except Exception as e:
-            st.error(f"❌ Features file could not be loaded: {e}")
-    else:
-        st.error(f"❌ Features file not found at {features_path}")
-
-    return preprocessor, model, features
-
+def align_columns(df, expected_features):
+    """
+    Ensures the processed DataFrame (X_df) has the exact same columns
+    (in the same order) as the model was trained on.
+    """
+    X_final = pd.DataFrame(columns=expected_features, index=df.index).fillna(0.0)
+    for col in X_final.columns:
+        if col in df.columns:
+            X_final[col] = df[col].values
+    return X_final
 
 def cost_predictor() -> None:
     """
-    Streamlit page for predicting the PROBABILITY of a claim.
+    Streamlit page for predicting the *Expected Cost* of a claim.
     """
-    preprocessor, model, expected_features = load_cost_models()
+    models = load_cost_models()
 
-    # CORRECTION: Title updated
-    st.title("Claim Probability Predictor")
     st.markdown(
-        "Estimate the **probability that a profile will have a claim** during the year."
+        "Estimate the **Expected Annual Cost** for a client. This is the insurer's "
+        "primary risk metric, calculated using a two-part (Frequency-Severity) model."
     )
 
-    if not all([preprocessor, model, expected_features]):
+    if not models:
         st.warning(
             "⚠️ One or more model artifacts are missing."
-            "Please run `uv run python src/models/final_model_cost.py`"
+            "Please run `PYTHONPATH=src .venv/bin/python -m trustagence.model_work.model_cost_claims_year`"
         )
         return
 
-    # Prediction Form 
+    # Prediction Form for Cost Estimation
     with st.form("prediction_form_cost"):
         st.subheader("Vehicle")
         col1, col2 = st.columns(2)
@@ -124,23 +136,20 @@ def cost_predictor() -> None:
             )
         with col4:
             seniority = st.slider("Seniority (years)", 0, 50, 3)
-            lapse = st.radio(
-                "Contract previously terminated?",
-                [0, 1],
-                format_func=lambda x: {0: "No", 1: "Yes"}[x],
-            )
+            # NOTE: The cost models were trained *without* claims history to avoid leakage
+            # lapse = st.radio("Contract previously terminated?", [0, 1], format_func=lambda x: {0: "No", 1: "Yes"}[x])
             second_driver = st.radio(
                 "Second driver?", [0, 1], format_func=lambda x: {0: "No", 1: "Yes"}[x]
             )
 
-        submit = st.form_submit_button("Estimate Risk Probability")
+        submit = st.form_submit_button("Estimate Expected Cost")
 
     if not submit:
         return
 
-    # Build Input DataFrame 
-    # These values are placeholders for features not in the form
-    df = pd.DataFrame(
+    # Input DataFrame
+    
+    input_data = pd.DataFrame(
         {
             "value_vehicle": [value_vehicle],
             "vehicle_age": [vehicle_age],
@@ -152,51 +161,67 @@ def cost_predictor() -> None:
             "driving_experience": [driving_experience],
             "area": [area],
             "seniority": [seniority],
-            "lapse": [lapse],
+            "lapse": [0], 
             "second_driver": [second_driver],
-            "policies_in_force": [1],  # Placeholder
-            "max_policies": [1],  # Placeholder
-            "max_products": [1],  # Placeholder
-            "cylinder_capacity": [1600],  # Placeholder
-            "length": [4.5],  # Placeholder
-            "weight": [1300],  # Placeholder
-            "distribution_channel": [0],  # Placeholder
-            "payment": [0],  # Placeholder
+            "n_claims_history": [0], 
+            "r_claims_history": [0], 
+            "policies_in_force": [1],
+            "max_policies": [1],
+            "max_products": [1],
+            "cylinder_capacity": [1600],
+            "length": [4.5],
+            "weight": [1300],
+            "distribution_channel": [0],
+            "payment": [0],
         }
     )
 
-    # Preprocess 
-    X_processed = preprocessor.transform(df)
-
-    num_features = preprocessor.named_transformers_["num"].feature_names_in_
-    cat_features = preprocessor.named_transformers_["cat"][
-        "onehot"
-    ].get_feature_names_out()
-    all_processed_features = list(num_features) + list(cat_features)
-
-    X_df = pd.DataFrame(X_processed, columns=all_processed_features)
-    X_df_sm = sm.add_constant(X_df, prepend=True, has_constant="add")
-
-    # Align columns with the model's expected features
-    X_final = pd.DataFrame(columns=expected_features, index=[0]).fillna(0.0)
-
-    for col in X_final.columns:
-        if col in X_df_sm.columns:
-            X_final[col] = X_df_sm[col].values
-
-    # Predict 
     try:
-        probability = model.predict(X_final)
-        prob_percent = probability[0] * 100
+        # Get Frequency (Probability) 
+        freq_model = models["freq_model"]
+        freq_prep = models["freq_preprocessor"]
+        freq_features = models["freq_features"]
 
-        st.success(f"## ✅ Claim Probability: {prob_percent:,.1f} %")
+        freq_processed = freq_prep.transform(input_data)
+        
+        num_f = freq_prep.named_transformers_["num"].feature_names_in_
+        cat_f = freq_prep.named_transformers_["cat"]["onehot"].get_feature_names_out()
+        freq_df = pd.DataFrame(freq_processed, columns=(list(num_f) + list(cat_f)))
+        
+        freq_final = align_columns(freq_df, freq_features)
+        probability_of_claim = freq_model.predict_proba(freq_final)[0, 1] 
 
-        if prob_percent < 15:
-            st.info("Low Risk")
-        elif prob_percent < 30:
-            st.warning("Moderate Risk")
-        else:
-            st.error("High Risk")
+        # Get Severity (Cost if claim) 
+        sev_model = models["sev_model"]
+        sev_prep = models["sev_preprocessor"] 
+        sev_features = models["sev_features"]
+
+        sev_processed = sev_prep.transform(input_data)
+
+        num_f_s = sev_prep.named_transformers_["num"].feature_names_in_
+        cat_f_s = sev_prep.named_transformers_["cat"]["onehot"].get_feature_names_out()
+        sev_df = pd.DataFrame(sev_processed, columns=(list(num_f_s) + list(cat_f_s)))
+        
+        sev_final = align_columns(sev_df, sev_features)
+        
+        
+        pred_log_severity = sev_model.predict(sev_final)
+        predicted_severity = np.expm1(pred_log_severity[0])
+
+        # Final Calculation 
+        expected_cost = probability_of_claim * predicted_severity
+        
+        # Display Results 
+        st.subheader("Expected Cost Forecast (Insurer's View)")
+        col1, col2, col3 = st.columns(3)
+        col1.metric("Claim Probability (Frequency)", f"{probability_of_claim * 100:,.1f} %")
+        col2.metric("Predicted Cost (Severity)", f"€{predicted_severity:,.2f}")
+        col3.metric("Expected Annual Cost (Risk)", f"€{expected_cost:,.2f}")
+        
+        st.info(
+            "The **Expected Annual Cost** is the *Probability* of a claim multiplied by the "
+            "*Severity* (predicted cost) of that claim. This is the 'true' risk cost."
+        )
 
     except Exception as e:
         st.error(f"Error during prediction: {e}")
