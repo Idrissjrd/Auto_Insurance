@@ -219,7 +219,7 @@ The pipeline is defined in .gitlab-ci.yml
 
 - Timothe Fadenipo: Data Owner (Owner)
 - Matthis Arvois: Data Engineer (Maintainer)
-- Nikita Pomozov: Data Gouvernance (Developer)
-- Rezi Sabashvilli: Data Scientist (Developer)
-- Idriss Jordan: Interface Designer (Developer)
-- Cherfatou Koudou kimba: Data Analyst (Developer)
+- Nikita Pomozov: Data Scientist (Developer)
+- Rezi Sabashvilli: Interface Designer (Developer)
+- Idriss Jourdan: Data Analyst (Developer)
+- Charifatou Koudou kimba: Data Scientist (Developer)
