@@ -9,13 +9,13 @@ from __future__ import annotations
 from pathlib import Path
 import joblib  # type: ignore
 import pandas as pd
-import statsmodels.api as sm  # type: ignore
+
 import streamlit as st
 import numpy as np
 import json
 
 HERE = Path(__file__).resolve()
-ROOT_DIR = HERE.parents[3] # .../src/trustagence/model/ -> .../
+ROOT_DIR = HERE.parents[3] 
 MODELS_DOCS_DIR = ROOT_DIR / "src" / "trustagence" / "models_docs"
 
 # Loading churn model files
@@ -58,8 +58,11 @@ def load_churn_models():
     # Loading features
     if features_path.exists():
         try:
+            
             with open(features_path, 'r') as f:
-                features = json.load(f)
+                features_dict = json.load(f)
+                features = list(features_dict.values())
+            
         except Exception as e:
             st.error(f"❌ Churn Features file could not be loaded: {e}")
     else:
@@ -105,8 +108,8 @@ def churn_predictor() -> None:
         st.subheader("Vehicle")
         col1, col2 = st.columns(2)
         with col1:
-            value_vehicle = st.number_input("Vehicle Value (€)", 500, 100000, 20000)
-            vehicle_age = st.slider("Vehicle Age (years)", 0, 40, 5)
+            value_vehicle = st.number_input("Vehicle Value (€)", 500, 100000, 20000, key="churn_val")
+            vehicle_age = st.slider("Vehicle Age (years)", 0, 40, 5, key="churn_veh_age")
             type_risk = st.selectbox(
                 "Vehicle Type",
                 [1, 2, 3, 4],
@@ -116,32 +119,34 @@ def churn_predictor() -> None:
                     3: "Car",
                     4: "Agricultural",
                 }[x],
+                key="churn_risk"
             )
         with col2:
-            power = st.number_input("Power (hp)", 40, 500, 110)
+            power = st.number_input("Power (hp)", 40, 500, 110, key="churn_power")
             type_fuel = st.selectbox(
                 "Fuel Type",
                 [1, 2, 0],
                 format_func=lambda x: {1: "Gasoline", 2: "Diesel", 0: "Other"}[x],
+                key="churn_fuel"
             )
-            n_doors = st.selectbox("Number of Doors", [0, 2, 3, 4, 5, 6])
+            n_doors = st.selectbox("Number of Doors", [0, 2, 3, 4, 5, 6], key="churn_doors")
 
         st.subheader("Driver / Contract")
         col3, col4 = st.columns(2)
         with col3:
-            driver_age = st.slider("Driver Age", 18, 90, 35)
-            driving_experience = st.slider("Years of Experience", 0, 72, 15)
+            driver_age = st.slider("Driver Age", 18, 90, 35, key="churn_drv_age")
+            driving_experience = st.slider("Years of Experience", 0, 72, 15, key="churn_exp")
             area = st.radio(
-                "Area", [0, 1], format_func=lambda x: {0: "Rural", 1: "Urban"}[x]
+                "Area", [0, 1], format_func=lambda x: {0: "Rural", 1: "Urban"}[x], key="churn_area"
             )
         with col4:
-            seniority = st.slider("Seniority (years)", 0, 50, 3)
+            seniority = st.slider("Seniority (years)", 0, 50, 3, key="churn_seniority")
             
-            n_claims_history = st.number_input("Number of Past Claims (History)", 0, 20, 0)
-            r_claims_history = st.number_input("Rate of Past Claims (History)", 0.0, 5.0, 0.0, 0.1)
+            n_claims_history = st.number_input("Number of Past Claims (History)", 0, 20, 0, key="churn_claims")
+            r_claims_history = st.number_input("Rate of Past Claims (History)", 0.0, 5.0, 0.0, 0.1, key="churn_rate")
             
         second_driver = st.radio(
-                "Second driver?", [0, 1], format_func=lambda x: {0: "No", 1: "Yes"}[x]
+                "Second driver?", [0, 1], format_func=lambda x: {0: "No", 1: "Yes"}[x], key="churn_sec_drv"
             )
 
         submit = st.form_submit_button("Estimate Churn Probability")
@@ -149,7 +154,7 @@ def churn_predictor() -> None:
     if not submit:
         return
 
-    # Input df for prediction
+    
     input_data = pd.DataFrame(
         {
             "value_vehicle": [value_vehicle],
@@ -165,34 +170,33 @@ def churn_predictor() -> None:
             "second_driver": [second_driver],
             "n_claims_history": [n_claims_history],
             "r_claims_history": [r_claims_history],
-            "policies_in_force": [1],  # Placeholder
-            "max_policies": [1],  # Placeholder
-            "max_products": [1],  # Placeholder
-            "cylinder_capacity": [1600],  # Placeholder
-            "length": [4.5],  # Placeholder
-            "weight": [1300],  # Placeholder
-            "distribution_channel": [0],  # Placeholder
-            "payment": [0],  # Placeholder
+            "policies_in_force": [1],  
+            "max_policies": [1],  
+            "max_products": [1],  
+            "cylinder_capacity": [1600],  
+            "length": [4.5], 
+            "weight": [1300],  
+            "distribution_channel": [0],  
+            "payment": [0],  
         }
     )
 
     # Preprocessing
-    X_processed = preprocessor.transform(input_data)
+    try:
+        X_processed = preprocessor.transform(input_data)
 
-    num_features = preprocessor.named_transformers_["num"].feature_names_in_
-    cat_features = preprocessor.named_transformers_["cat"][
-        "onehot"
-    ].get_feature_names_out()
-    all_processed_features = list(num_features) + list(cat_features)
+        num_features = preprocessor.named_transformers_["num"].feature_names_in_
+        cat_features = preprocessor.named_transformers_["cat"][
+            "onehot"
+        ].get_feature_names_out()
+        all_processed_features = list(num_features) + list(cat_features)
 
-    X_df = pd.DataFrame(X_processed, columns=all_processed_features)
+        X_df = pd.DataFrame(X_processed, columns=all_processed_features)
 
     
-    X_final = align_columns(X_df, expected_features)
+        X_final = align_columns(X_df, expected_features)
 
-    # Predicting churn probability
-    try:
-        
+        # Predicting churn probability
         probability = model.predict_proba(X_final)[0, 1]
         prob_percent = probability * 100
 
