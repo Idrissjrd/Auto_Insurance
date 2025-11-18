@@ -94,7 +94,7 @@ def show_home_page() -> None:
             Optimize Your Risk, Maximize Your Trust
         </h1>
         <p style='text-align: center; font-size: 1.2rem; color: #6C6C70; margin-bottom: 3rem;'>
-            Welcome to TrustAgence. Our platform leverages <strong style='color:#1C1C1E;'>advanced analytical capabilities</strong> and <strong style='color:#1C1C1E;'>state-of-the-art Machine Learning models</strong> to explore the complex car insurance dataset. We provide <strong style='color:#1C1C1E;'>actionable insights</strong> into critical risk factors and precise predictions for premiums and future claim costs with unmatched clarity and transparency. Our goal is to transform raw insurance data into strategic business intelligence, driving better decision-making for pricing and risk management, thereby ensuring optimal capital allocation and sustained profitability.
+            Welcome to TrustAgence. Our platform leverages <strong style='color:#1C1C1E;'>advanced analytical capabilities</strong> and <strong style='color:#1C1C1E;'>state-of-the-art predictive models</strong> to explore the complex car insurance dataset. We provide <strong style='color:#1C1C1E;'>actionable insights</strong> into critical risk factors and precise predictions for premiums, claim severities, and lapse risk. Our goal is to transform raw insurance data into strategic business intelligence, enabling better decision-making in pricing, underwriting, and risk management.
         </p>
         """,
         unsafe_allow_html=True,
@@ -114,12 +114,12 @@ def show_home_page() -> None:
             '>
                 <h3 style='font-weight: 600; color: #007AFF; margin-top: 0;'>Our Analysis Methodology: A Data Science Pipeline</h3>
                 <p style="color: #495057; line-height: 1.6; text-align: justify;">
-                The core of this application is built on a robust data science workflow, ensuring reliability and accuracy from data ingestion to final prediction. This streamlined process minimizes bias and maximizes model performance across all predictive tasks:
+                The core of this application is built on a robust data science workflow, ensuring reliability and accuracy from data ingestion to final prediction:
                 </p>
                 <ul style="padding-left: 20px;">
-                    <li><strong style="color: #333; font-weight: 700;">Exploratory Analysis (EDA):</strong> We initiate a <strong style="color: #333; font-weight: 700;">deep dive into data distributions</strong>, analyzing variable correlation (e.g., impact of driver age, vehicle power, and contract seniority on claims) and <strong style="color: #333; font-weight: 700;">identifying key underlying patterns</strong> that might influence risk. This stage validates data quality and informs model design.</li>
-                    <li><strong style="color: #333; font-weight: 700;">Feature Engineering:</strong> This crucial phase involves <strong style="color: #333; font-weight: 700;">preparing and transforming raw variables</strong> into model-ready features. We handle categorical encoding, apply necessary <strong style="color: #333; font-weight: 700;">scaling</strong> to numerical values, and create <strong style="color: #333; font-weight: 700;">interaction terms</strong> to capture non-linear relationships, optimizing input data for Machine Learning algorithms.</li>
-                    <li><strong style="color: #333; font-weight: 700;">Predictive Modeling:</strong> We deploy advanced techniques, utilizing <strong style="color: #333; font-weight: 700;">regression (Lasso)</strong> and <strong style="color: #333; font-weight: 700;">classification (Random Forest)</strong> to forecast three critical business outcomes: Insurance Premium, Claim Cost Severity, and Policy Lapse Risk.</li>
+                    <li><strong style="color: #333; font-weight: 700;">Exploratory Analysis (EDA):</strong> A deep investigation of distributions and correlations to uncover behavioral patterns affecting claim probability, pricing, and contract performance.</li>
+                    <li><strong style="color: #333; font-weight: 700;">Feature Engineering:</strong> Transformation of raw inputs into optimized, model-ready features through encoding, scaling, and advanced variable construction.</li>
+                    <li><strong style="color: #333; font-weight: 700;">Predictive Modeling:</strong> Premium pricing is powered by a <strong>Gamma GLM</strong> with log link and BIC-selected features, claim severity is predicted with a <strong>two-stage LightGBM</strong> model, and lapse probability is estimated with a <strong>Random Forest classifier</strong>.</li>
                 </ul>
             </div>
             """,
@@ -150,17 +150,17 @@ def show_analysis_hub(df: pd.DataFrame) -> None:
 
     with col1:
         st.markdown(
-            f"<div style='{card_style}'><h4>Insurance Premium Prediction</h4><p style='text-align: justify;'>Estimate the insurance premium for a new policy using the <strong style='color:#007AFF;'>Lasso Regression</strong> model. This tool helps in defining competitive and accurate pricing strategies by factoring in vehicle and driver characteristics.</p></div>",
+            f"<div style='{card_style}'><h4>Insurance Premium Prediction</h4><p style='text-align: justify;'>Estimate the insurance premium for a new policy using a <strong style='color:#007AFF;'>Generalized Linear Model (Gamma)</strong> with log link and BIC-optimized features. This model ensures stable, interpretable, and actuarially robust pricing decisions.</p></div>",
             unsafe_allow_html=True,
         )
     with col2:
         st.markdown(
-            f"<div style='{card_style}'><h4>Claim Cost Severity Prediction</h4><p style='text-align: justify;'>Predict the potential total cost severity of future claims using the high-performance <strong style='color:#007AFF;'>LightGBM Regressor</strong> (in a two-stage model: Probability x Severity). Essential for precise risk provisioning and actuarial reserves.</p></div>",
+            f"<div style='{card_style}'><h4>Claim Cost Severity Prediction</h4><p style='text-align: justify;'>Predict the potential total cost severity of future claims using the high-performance <strong style='color:#007AFF;'>LightGBM Regressor</strong> (two-stage model: Probability × Severity). Essential for precise risk provisioning and actuarial reserves.</p></div>",
             unsafe_allow_html=True,
         )
     with col3:
         st.markdown(
-            f"<div style='{card_style}'><h4>Policy Lapse Risk Evaluation</h4><p style='text-align: justify;'>Assess the likelihood of a client terminating their contract early using the <strong style='color:#007AFF;'>Random Forest Classifier</strong>. This crucial classification model enables proactive client retention strategies and resource allocation to minimize churn.</p></div>",
+            f"<div style='{card_style}'><h4>Policy Lapse Risk Evaluation</h4><p style='text-align: justify;'>Assess contract cancellation likelihood using a <strong style='color:#007AFF;'>Random Forest Classifier</strong>. This model supports targeted retention strategies and early-warning detection of high-risk policyholders.</p></div>",
             unsafe_allow_html=True,
         )
 
