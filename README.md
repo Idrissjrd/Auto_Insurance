@@ -34,7 +34,7 @@ Published on July 30, 2024, by Josep Lledo and Jose M. Pavià.
 
 | **Variable**            | **Description** |
 |--------------------------|-----------------|
-| `id`                    | Unique customer identifier. |
+| `id`                    | Unique customer ID. |
 | `date_start_contract`   | Start date of the insurance contract. |
 | `date_last_renewal`     | Date of the last contract renewal. |
 | `date_next_renewal`     | Scheduled date for the next renewal. |
@@ -101,58 +101,129 @@ Published on July 30, 2024, by Josep Lledo and Jose M. Pavià.
 
 ## Flowchart
 
-![Flow](docs/flow.png)
+![Flow](docs/flowchart.png)
 
 ## Project Structure
 
 ```text
 
-
-├── data/
-│   ├── raw/                # Raw data
-│   │   └── Motor_vehicle_insurance_data.csv
-│   └── processed/          # Processed data
-│       └── new_motor_vehicle_insurance_data.csv
+├── .devcontainer/                          # Centralized management of Docker files for development, build, and 
+│   ├── .dockerignore                        # Files and folders to ignore when building the Docker image
+│   ├── Dockerfile                           # Main Docker image for the project
+│   ├── README.Docker.md                      # Documentation for containers and their usage
+│   └── compose.yaml 
+├── assets/                  
+│   ├── logo/
+│   │    └── logo_trustagence.png
+│   └── style/
+│       └── style.css
 ├── docs/
-│   └── flow.jpeg 
+│   └── flowchart.png 
 ├── src/
-│   ├── main.py             # Streamlit entry point
-│   └── functions/
+│   ├── .dockerignore                         # Main application source code
+│   ├── __init__.py                           # Initialization of the src package
+│   ├── .gitkeep                              
+│   ├── .DS_Store                              # macOS file (can be ignored)
+│   ├── main.py                                # Streamlit entry point for the application
+│   └── trustagence/                           # Main package containing all business functionalities
 │       ├── __init__.py
-│       ├── bivariate_analysis.py
-│       ├── engineering.py
-│       ├── load_data.py
-│       ├── main_dashboard.py
-│       ├── search_by_power.py
-│       ├── search_by_type_and_power.py
-│       ├── search_by_vehicle_type.py
-│       ├── utils.py
-│       ├── variable_analysis.py
-│       └── dashboard.py    # Dashboard functions
-├── tests/                  # Unit tests
-│   ├── features/steps/
-│   │   └── example.steps.py
-│   │       
-│   ├── test_bivariate_analysis.py      # Fix Ruff style issues
-│   ├── test_example.py                 # Added dependencies and uv/docker functionalities
-│   ├── test_load_data.py               # Fixed load data errors
-│   ├── test_main_dashboard.py          # Fix Ruff style issues
-│   ├── test_search_by_power.py         # Fix Ruff style issues
-│   ├── test_search_by_type_and_power.py  # Fix Ruff style issues
-│   ├── test_search_by_vehicle_type.py  # Fix Ruff style issues
-│   └── test_variable_analysis.py       # Fix Ruff style issues
-├── .dockerignore
-├── .editorconfig
-├── .gitignore
-├── .gitlab-ci.yml
-├── .python-version
-├── Dockerfile
-├── README.Docker.md
-├── README.md
-├── compose.yaml
-├── pyproject.toml
-├── requirements.txt
-└── uv.lock
+│       ├── main_dashboard.py                 # Main Streamlit dashboard functions
+│       ├── analysis/                         # Statistical analysis and data exploration
+│       │   ├── __init__.py
+│       │   ├── .gitkeep
+│       │   ├── bivariate_analysis.py        # Bivariate variable analysis
+│       │   ├── search_by_power.py           # Search by vehicle power
+│       │   ├── search_by_type_and_power.py  # Search by type and power
+│       │   ├── search_by_vehicle_type.py    # Search by vehicle type
+│       │   └── variable_analysis.py         # Univariate variable analysis
+│       ├── engineering/                      # Data preprocessing and feature engineering
+│       │   ├── __init__.py
+│       │   ├── .gitkeep
+│       │   ├── engineering.py               # Feature engineering functions
+│       │   └── load_data.py                 # Functions to load and clean data
+│       ├── model/                            # Main predictive models
+│       │   ├── __init__.py
+│       │   ├── .gitkeep
+│       │   ├── churn_predictor.py
+│       │   ├── cost_predictor.py            # Cost prediction model
+│       │   └── premium_predictor.py         # Premium prediction model
+│       ├── model_work/                       # Experiments and models under development
+│       │   ├── __init__.py
+│       │   ├── .gitkeep
+│       │   ├── docs/                         # Graphs and visuals from experiments
+│       │   │   ├── lasso_coef_path.png
+│       │   │   ├── lasso_coef_path_cost_claims.png
+│       │   │   ├── lasso_coef_path_premium.png
+│       │   │   ├── lasso_cv_curve.png
+│       │   │   ├── lasso_cv_curve_cost_claims.png
+│       │   │   └── lasso_cv_curve_premium.png
+│       │   ├── bic_selection.py
+│       │   ├── bic_selection_premium.py
+│       │   ├── evaluate_final_cost_model.py
+│       │   ├── evaluate_probability_model.py
+│       │   ├── final_model_cost.py
+│       │   ├── final_model_premium.py
+│       │   ├── lasso_cost_year.py
+│       │   ├── lasso_premium.py
+│       │   ├── preprocessing.py
+│       │   └── preprocessing_premium.py
+│       ├── models_docs/                       # Saved models and preprocessing objects
+│       │   ├── claim_classifier.joblib
+│       │   ├── claim_classifier_lightgbm.joblib
+│       │   ├── cost_model.pkl
+│       │   ├── cost_model_features.json
+│       │   ├── cost_preprocessor.joblib
+│       │   ├── lasso_coef_path_severity.png
+│       │   ├── lasso_cv_curve_servity.png
+│       │   ├── log_logistic_regression_1.png
+│       │   ├── premium_model.pkl
+│       │   ├── premium_model_features.json
+│       │   ├── premium_preprocessor.joblib
+│       │   ├── preprocessor_lightgbm.joblib
+│       │   ├── rf_chrun_model.pkl
+│       │   ├── rf_chrun_model_features.json
+│       │   ├── rf_chrun_model_roc_curve.png
+│       │   ├── rf_chrun_preprocessor.joblib
+│       │   ├── scaler.joblib
+│       │   ├── severity_lasso.joblib
+│       │   └── severity_lasso_joblib
+│       └── tools/                             # Reusable utility functions
+│           ├── __init__.py
+│           ├── .gitkeep
+│           └── utils.py
+├── tests/                                    # Unit and integration tests
+│   ├── __init__.py
+│   ├── test_analysis/
+│   │   ├── __init__.py
+│   │   ├── .gitkeep
+│   │   ├── test_bivariate_analysis.py
+│   │   ├── test_search_by_power.py
+│   │   ├── test_search_by_type_and_power.py
+│   │   ├── test_search_by_vehicle_type.py
+│   │   └── test_variable_analysis.py
+│   ├── test_engineering/
+│   │   ├── __init__.py
+│   │   ├── .gitkeep
+│   │   └── test_load_data.py
+│   ├── test_model/
+│   │   ├── __init__.py
+│   │   ├── .gitkeep
+│   │   └── test_premium_predictor.py
+│   ├── test_model_work/
+│   │   ├── __init__.py
+│   │   └── .gitkeep
+│   ├── test_tools/
+│   │   ├── __init__.py
+│   │   └── .gitkeep
+│   └── test_main_dashboard.py
+├── .gitignore                               # Files and folders ignored by Git
+├── .gitlab-ci.yml                            # GitLab CI/CD pipeline configuration
+├── .pre-commit-config.yaml                   # Pre-commit hook configuration
+├── .python-version                            # Python version used in the project
+├── pyproject.toml                             # Project dependencies and configuration
+├── uv.lock                                   # Dependency lock file
+├── README.md                                 # Main project documentation
+
 
 ```
 
@@ -169,7 +240,7 @@ The pipeline is defined in .gitlab-ci.yml
 
 - Timothe Fadenipo: Data Owner (Owner)
 - Matthis Arvois: Data Engineer (Maintainer)
-- Nikita Pomozov: Data Gouvernance (Developer)
-- Rezi Sabashvilli: Data Scientist (Developer)
-- Idriss Jordan: Interface Designer (Developer)
-- Cherfatou Koudou kimba: Data Analyst (Developer)
+- Nikita Pomozov: Data Scientist (Developer)
+- Rezi Sabashvilli: Interface Designer (Developer)
+- Idriss Jourdan: Data Analyst (Developer)
+- Charifatou Koudou kimba: Data Scientist (Developer)
