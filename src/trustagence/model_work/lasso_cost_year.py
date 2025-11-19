@@ -33,7 +33,7 @@ RANDOM_STATE = 42
 
 
 def run_lasso(X, y):
-    """Exécute un LASSO avec validation croisée et affiche les résultats."""
+    """Execute LaSSO with cross-validation and display results."""
     print("\n--- Calcul du chemin des coefficients (lasso_path) ---")
     alphas, coefs, _ = lasso_path(X, y, alphas=None, max_iter=5000, verbose=False)
 
@@ -47,7 +47,7 @@ def run_lasso(X, y):
     plt.savefig("lasso_coef_path_cost_claims.png", bbox_inches="tight")
     plt.close()
 
-    print("\n--- Validation croisée (LassoCV) ---")
+    print("\n--- Cross-Validation (LassoCV) ---")
     lasso_cv = LassoCV(
         cv=CV_FOLDS, random_state=RANDOM_STATE, n_alphas=100, max_iter=5000, n_jobs=-1
     )
@@ -66,18 +66,18 @@ def run_lasso(X, y):
     )
     plt.xlabel("log10(lambda)")
     plt.ylabel("MSE (CV)")
-    plt.title("Validation croisée — LASSO (cost_claims_year)")
+    plt.title("Cross-validation — LASSO (cost_claims_year)")
     plt.legend()
     plt.tight_layout()
     plt.savefig("lasso_cv_curve_cost_claims.png", bbox_inches="tight")
     plt.close()
 
-    print("\n=== Résumé LASSO ===")
+    print("\n=== Results LASSO ===")
     print(f"λ.min (alpha*)   : {lambda_min:.6g}")
     print(f"CV MSE (min)     : {best_mse:.6g}")
     print(f"CV RMSE (min)    : {best_rmse:.6g}")
     print(
-        f"Nb de features non nulles : {(lasso_cv.coef_ != 0).sum()} / {len(lasso_cv.coef_)}"
+        f"Number of features that are not zero : {(lasso_cv.coef_ != 0).sum()} / {len(lasso_cv.coef_)}"
     )
 
     return lasso_cv
@@ -86,39 +86,39 @@ def run_lasso(X, y):
 def main():
     """Pipeline complet : engineering → preprocessing → LASSO sur log(cost_claims_year)"""
 
-    print("--- Démarrage du processus LASSO (cost_claims_year) ---")
+    print("--- Start of the LASSO process (cost_claims_year) ---")
 
-    print("1️⃣  Chargement des données via engineering() ...")
+    print("1️⃣  Loading the data ...")
     base_df = engineering()
     if base_df is None or base_df.empty:
-        print("❌ Aucune donnée chargée. Arrêt.")
+        print("❌ No data loaded. Exiting.")
         return
 
-    print("2️⃣  Prétraitement avec preprocess_data_for_modeling() ...")
+    print("2️⃣  Preprocessing with preprocess_data_for_modeling() ...")
     X_processed, y_target = preprocess_data_for_modeling(base_df, target_column=TARGET)
     if X_processed is None or X_processed.empty or y_target.empty:
-        print("❌ Données prétraitées invalides.")
+        print("❌ Preprocessing failed. Exiting.")
         return
 
     print(f"\nDistribution initiale de {TARGET} :")
     print(y_target.describe(percentiles=[0.25, 0.5, 0.75, 0.9, 0.99]))
 
-    print("3️⃣  Transformation log(1 + y) pour corriger l’asymétrie ...")
+    print("3️⃣  Transformation log(1 + y) to correct asymmetry ...")
     y_log = np.log1p(y_target)
 
-    print("4️⃣  Standardisation des features ...")
+    print("4️⃣  Standardisation of features ...")
     scaler = StandardScaler(with_mean=False)
     X_scaled = scaler.fit_transform(X_processed)
 
-    print("5️⃣  Entraînement du modèle LASSO (log-cost_claims_year) ...")
+    print("5️⃣  LASSO model training (log-cost_claims_year) ...")
     model = run_lasso(X_scaled, y_log)
 
-    print("\n6️⃣  Coefficients non nuls :")
+    print("\n6️⃣  Coefficients that are not zero :")
     coef_series = pd.Series(model.coef_, index=X_processed.columns)
     non_zero = coef_series[coef_series != 0].sort_values(key=np.abs, ascending=False)
     print(non_zero.head(30))
 
-    print("\n7️⃣  Transformation inverse (log → euros) et évaluation ...")
+    print("\n7️⃣  Reverse conversion (log → euros) and valuation ...")
     y_pred_log = model.predict(X_scaled)
     y_pred = np.expm1(y_pred_log)
 
@@ -132,7 +132,7 @@ def main():
     print(f"MAE  (train) : {mae:,.2f} €")
     print(f"R²   (train) : {r2:.4f}")
 
-    print("\n✅ Figures enregistrées :")
+    print("\n✅ Figures saved :")
     print(" - lasso_coef_path_cost_claims.png")
     print(" - lasso_cv_curve_cost_claims.png")
 
