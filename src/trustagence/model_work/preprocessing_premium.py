@@ -72,7 +72,6 @@ def preprocess_data_for_modeling(
             print(f"Error: Target column '{target_column}' not found.")
             return pd.DataFrame(), pd.DataFrame(), pd.Series(), pd.Series(), None, []
 
-        
         df_processed[target_column] = pd.to_numeric(
             df_processed[target_column], errors="coerce"
         )
@@ -80,7 +79,6 @@ def preprocess_data_for_modeling(
 
         y = df_processed[target_column]
 
-        
         cols_to_drop = [
             "id",
             "date_start_contract",
@@ -93,11 +91,10 @@ def preprocess_data_for_modeling(
             "premium",
             "n_claims_year",
             "cost_claims_year",
-            "n_claims_history",  
-            "r_claims_history",  
+            "n_claims_history",
+            "r_claims_history",
             "lapse",
         ]
-        
 
         if target_column in cols_to_drop:
             cols_to_drop.remove(target_column)

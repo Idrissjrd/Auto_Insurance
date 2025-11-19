@@ -70,20 +70,17 @@ def train_and_save_probability_model() -> None:
         print("❌ Failed to load base data.")
         return
 
-    
     print("Step 2: Creating target 'had_claim' and removing leaks...")
     base_df["had_claim"] = (base_df["n_claims_year"] > 0).astype(int)
 
-    
     cols_to_remove_manually = [
         "n_claims_history",
         "r_claims_history",
         "cost_claims_year",
         "n_claims_year",
-        "premium",  
+        "premium",
     ]
     base_df_cleaned = base_df.drop(columns=cols_to_remove_manually, errors="ignore")
-    
 
     # Preprocess 100% of data
     print("Step 3: Preprocessing 100% of data...")
@@ -134,7 +131,6 @@ def train_and_save_probability_model() -> None:
     print("\nStep 6: Saving model and preprocessor to disk...")
     (ROOT_DIR / "models").mkdir(exist_ok=True)
 
-    
     joblib.dump(preprocessor, PREPROCESSOR_PATH)
     print(f"✅ Preprocessor saved to: {PREPROCESSOR_PATH}")
 

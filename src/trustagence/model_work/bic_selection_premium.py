@@ -50,7 +50,6 @@ def perform_bic_selection(X, y):
 
     X_const = sm.add_constant(pd.DataFrame(index=X.index), prepend=True)
     try:
-       
         baseline_model = sm.GLM(
             y, X_const, family=sm.families.Gamma(link=sm.families.links.log())
         ).fit()
@@ -77,7 +76,6 @@ def perform_bic_selection(X, y):
             X_step = sm.add_constant(X_step, prepend=True)
 
             try:
-               
                 model = sm.GLM(
                     y, X_step, family=sm.families.Gamma(link=sm.families.links.log())
                 )

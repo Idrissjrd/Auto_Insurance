@@ -25,11 +25,11 @@ from sklearn.metrics import (  # type: ignore
     confusion_matrix,
 )
 
-# Add Project Root to sys.path 
+# Add Project Root to sys.path
 ROOT_DIR = Path(__file__).resolve().parents[3]
 if str(ROOT_DIR) not in sys.path:
     sys.path.append(str(ROOT_DIR))
-# End of sys.path modification 
+# End of sys.path modification
 
 try:
     from trustagence.engineering.engineering import engineering
@@ -72,10 +72,8 @@ def evaluate_probability_model() -> None:
         print("❌ Failed to load base data.")
         return
 
-    
     print("Step 2: Creating new target variable 'had_claim'...")
     base_df["had_claim"] = (base_df["n_claims_year"] > 0).astype(int)
-
 
     base_df = base_df.drop(
         columns=["n_claims_history", "r_claims_history"], errors="ignore"
@@ -130,15 +128,11 @@ def evaluate_probability_model() -> None:
     print(
         f"\nStep 6: Making predictions on {len(X_test_with_const)} unseen test rows..."
     )
-    
+
     y_probabilities = results.predict(X_test_with_const)
 
-   
-
-    
     proportion_de_oui = y_test.mean()
 
-   
     seuil_calibre = np.percentile(y_probabilities, 100 - (proportion_de_oui * 100))
 
     print("\nSeuil de décision par défaut (naïf) : 0.5")
@@ -146,15 +140,13 @@ def evaluate_probability_model() -> None:
         f"Seuil de décision calibré (basé sur {proportion_de_oui:.2%}) : {seuil_calibre:.4f}"
     )
 
-    
     y_pred = (y_probabilities > seuil_calibre).astype(int)
-    
 
     # Calculate metrics
     accuracy = accuracy_score(y_test, y_pred)
     precision = precision_score(y_test, y_pred)
     recall = recall_score(y_test, y_pred)
-    auc = roc_auc_score(y_test, y_probabilities)  
+    auc = roc_auc_score(y_test, y_probabilities)
 
     print("\n--- 📊 RÉSULTATS D'ÉVALUATION (sur données Test) ---")
     print(

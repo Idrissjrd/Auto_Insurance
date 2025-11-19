@@ -74,8 +74,8 @@ def variable_analysis(df: pd.DataFrame) -> None:
         col1, col2 = st.columns(2)
         with col1:
             st.markdown("##### Descriptive statistics")
-            stats = df[get_name(variable)].describe().to_frame().T 
-            st.dataframe(stats.style.format("{:.2f}")) 
+            stats = df[get_name(variable)].describe().to_frame().T
+            st.dataframe(stats.style.format("{:.2f}"))
         with col2:
             st.markdown("##### Distribution of the variable")
             fig, ax = plt.subplots()

@@ -11,11 +11,10 @@ import joblib  # type: ignore
 import pandas as pd
 
 import streamlit as st
-import numpy as np
 import json
 
 HERE = Path(__file__).resolve()
-ROOT_DIR = HERE.parents[3] 
+ROOT_DIR = HERE.parents[3]
 MODELS_DOCS_DIR = ROOT_DIR / "src" / "trustagence" / "models_docs"
 
 # Loading churn model files
@@ -49,7 +48,7 @@ def load_churn_models():
     # Loading Model
     if model_path.exists():
         try:
-            model = joblib.load(model_path) 
+            model = joblib.load(model_path)
         except Exception as e:
             st.error(f"❌ Churn Model could not be loaded: {e}")
     else:
@@ -58,11 +57,10 @@ def load_churn_models():
     # Loading features
     if features_path.exists():
         try:
-            
-            with open(features_path, 'r') as f:
+            with open(features_path, "r") as f:
                 features_dict = json.load(f)
                 features = list(features_dict.values())
-            
+
         except Exception as e:
             st.error(f"❌ Churn Features file could not be loaded: {e}")
     else:
@@ -77,12 +75,12 @@ def align_columns(df, expected_features):
     (in the same order) as the model was trained on.
     """
     X_final = pd.DataFrame(columns=expected_features, index=df.index).fillna(0.0)
-    
-    
+
     for col in X_final.columns:
         if col in df.columns:
             X_final[col] = df[col].values
     return X_final
+
 
 def churn_predictor() -> None:
     """
@@ -103,13 +101,17 @@ def churn_predictor() -> None:
         )
         return
 
-    # Prediction Form 
+    # Prediction Form
     with st.form("prediction_form_churn"):
         st.subheader("Vehicle")
         col1, col2 = st.columns(2)
         with col1:
-            value_vehicle = st.number_input("Vehicle Value (€)", 500, 100000, 20000, key="churn_val")
-            vehicle_age = st.slider("Vehicle Age (years)", 0, 40, 5, key="churn_veh_age")
+            value_vehicle = st.number_input(
+                "Vehicle Value (€)", 500, 100000, 20000, key="churn_val"
+            )
+            vehicle_age = st.slider(
+                "Vehicle Age (years)", 0, 40, 5, key="churn_veh_age"
+            )
             type_risk = st.selectbox(
                 "Vehicle Type",
                 [1, 2, 3, 4],
@@ -119,7 +121,7 @@ def churn_predictor() -> None:
                     3: "Car",
                     4: "Agricultural",
                 }[x],
-                key="churn_risk"
+                key="churn_risk",
             )
         with col2:
             power = st.number_input("Power (hp)", 40, 500, 110, key="churn_power")
@@ -127,34 +129,47 @@ def churn_predictor() -> None:
                 "Fuel Type",
                 [1, 2, 0],
                 format_func=lambda x: {1: "Gasoline", 2: "Diesel", 0: "Other"}[x],
-                key="churn_fuel"
+                key="churn_fuel",
             )
-            n_doors = st.selectbox("Number of Doors", [0, 2, 3, 4, 5, 6], key="churn_doors")
+            n_doors = st.selectbox(
+                "Number of Doors", [0, 2, 3, 4, 5, 6], key="churn_doors"
+            )
 
         st.subheader("Driver / Contract")
         col3, col4 = st.columns(2)
         with col3:
             driver_age = st.slider("Driver Age", 18, 90, 35, key="churn_drv_age")
-            driving_experience = st.slider("Years of Experience", 0, 72, 15, key="churn_exp")
+            driving_experience = st.slider(
+                "Years of Experience", 0, 72, 15, key="churn_exp"
+            )
             area = st.radio(
-                "Area", [0, 1], format_func=lambda x: {0: "Rural", 1: "Urban"}[x], key="churn_area"
+                "Area",
+                [0, 1],
+                format_func=lambda x: {0: "Rural", 1: "Urban"}[x],
+                key="churn_area",
             )
         with col4:
             seniority = st.slider("Seniority (years)", 0, 50, 3, key="churn_seniority")
-            
-            n_claims_history = st.number_input("Number of Past Claims (History)", 0, 20, 0, key="churn_claims")
-            r_claims_history = st.number_input("Rate of Past Claims (History)", 0.0, 5.0, 0.0, 0.1, key="churn_rate")
-            
-        second_driver = st.radio(
-                "Second driver?", [0, 1], format_func=lambda x: {0: "No", 1: "Yes"}[x], key="churn_sec_drv"
+
+            n_claims_history = st.number_input(
+                "Number of Past Claims (History)", 0, 20, 0, key="churn_claims"
             )
+            r_claims_history = st.number_input(
+                "Rate of Past Claims (History)", 0.0, 5.0, 0.0, 0.1, key="churn_rate"
+            )
+
+        second_driver = st.radio(
+            "Second driver?",
+            [0, 1],
+            format_func=lambda x: {0: "No", 1: "Yes"}[x],
+            key="churn_sec_drv",
+        )
 
         submit = st.form_submit_button("Estimate Churn Probability")
 
     if not submit:
         return
 
-    
     input_data = pd.DataFrame(
         {
             "value_vehicle": [value_vehicle],
@@ -170,14 +185,14 @@ def churn_predictor() -> None:
             "second_driver": [second_driver],
             "n_claims_history": [n_claims_history],
             "r_claims_history": [r_claims_history],
-            "policies_in_force": [1],  
-            "max_policies": [1],  
-            "max_products": [1],  
-            "cylinder_capacity": [1600],  
-            "length": [4.5], 
-            "weight": [1300],  
-            "distribution_channel": [0],  
-            "payment": [0],  
+            "policies_in_force": [1],
+            "max_policies": [1],
+            "max_products": [1],
+            "cylinder_capacity": [1600],
+            "length": [4.5],
+            "weight": [1300],
+            "distribution_channel": [0],
+            "payment": [0],
         }
     )
 
@@ -193,7 +208,6 @@ def churn_predictor() -> None:
 
         X_df = pd.DataFrame(X_processed, columns=all_processed_features)
 
-    
         X_final = align_columns(X_df, expected_features)
 
         # Predicting churn probability
