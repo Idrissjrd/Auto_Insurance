@@ -3,15 +3,18 @@
 
 ## README Summary
 
-- [Description](#description)
-- [Features](#features)
-- [Dataset](#dataset)
-- [Variable Descriptions](#variable-descriptions)
-- [Installation and Usage](#installation-and-usage)
-- [Data Diagram](#data-diagram)
-- [Project Structure](#project-structure)
-- [CI/CD](#ci-cd)
-- [Team Members](#team-members)
+- [Car Insurance Analysis Application](#car-insurance-analysis-application)
+  - [README Summary](#readme-summary)
+  - [Description](#description)
+  - [Features](#features)
+  - [Dataset](#dataset)
+  - [Variable Descriptions](#variable-descriptions)
+  - [Installation and Usage](#installation-and-usage)
+    - [Method : Using Python and uv](#method--using-python-and-uv)
+  - [Flowchart](#flowchart)
+  - [Project Structure](#project-structure)
+  - [CI/CD](#cicd)
+  - [Team Members](#team-members)
 
 
 ## Description
@@ -101,7 +104,7 @@ Published on July 30, 2024, by Josep Lledo and Jose M. Pavià.
 
 ## Flowchart
 
-![Flow](docs/flowchart.png)
+![Flow](assets/docs/flowchart.png)
 
 ## Project Structure
 

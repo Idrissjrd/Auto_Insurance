@@ -19,8 +19,6 @@ def test_premium_predictor_basic():
     """A test to check that the function runs without errors."""
     try:
         premium_predictor()
-        print(
-            "✅ test_premium_predictor_basic : OK (no errors during execution)"
-        )
+        print("✅ test_premium_predictor_basic : OK (no errors during execution)")
     except Exception as e:
         print("❌ test_premium_predictor_basic : error ->", e)

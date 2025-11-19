@@ -48,7 +48,7 @@ FINAL_FEATURES = [
     "seniority",
     "distribution_channel_0",
     "n_claims_history",
-    "r_claims_history",  
+    "r_claims_history",
 ]
 
 
@@ -116,7 +116,7 @@ def evaluate_model() -> None:
     print(
         f"\nStep 5: Making predictions on {len(X_test_with_const)} unseen test rows..."
     )
-   
+
     y_pred = results.predict(X_test_with_const)
 
     # 6. Calculate metrics

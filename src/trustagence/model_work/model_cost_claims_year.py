@@ -7,7 +7,6 @@ Two-stage Claim Model (LightGBM)
 import sys
 import joblib
 import numpy as np
-import pandas as pd
 from pathlib import Path
 
 from lightgbm import LGBMClassifier, LGBMRegressor
@@ -21,9 +20,9 @@ except ImportError as e:
     print(f"Details: {e}")
     sys.exit(1)
 
-# CONFIG 
+# CONFIG
 TARGET = "cost_claims_year"
-RANDOM_STATE = 42   
+RANDOM_STATE = 42
 CV_FOLDS = 5
 
 MODELS_DOCS_DIR = Path.cwd() / "src" / "trustagence" / "models_docs"
@@ -40,8 +39,9 @@ def main():
     print(f"Data loaded: {df.shape}")
 
     # Preprocessing
-    X_train, X_test, y_train_amt, y_test_amt, preprocessor, all_features = \
+    X_train, X_test, y_train_amt, y_test_amt, preprocessor, all_features = (
         preprocess_data_for_modeling(df, target_column=TARGET)
+    )
 
     if X_train is None or X_train.empty or y_train_amt.empty:
         print("❌ Preprocessing failed or resulted in empty data. Exiting.")
@@ -53,16 +53,14 @@ def main():
     # Classification stage
     print("\n--- Training LightGBM Classifier ---")
     clf = LGBMClassifier(
-        class_weight="balanced",
-        random_state=RANDOM_STATE,
-        n_estimators=200
+        class_weight="balanced", random_state=RANDOM_STATE, n_estimators=200
     )
     clf.fit(X_train, y_train_flag)
     y_prob_test = clf.predict_proba(X_test)[:, 1]
     auc = roc_auc_score(y_test_flag, y_prob_test)
     print(f"Classifier AUC: {auc:.4f}")
 
-    # Regression stage 
+    # Regression stage
     print("\n--- Training LightGBM Regressor for Severity ---")
     train_pos_mask = y_train_amt > 0
     X_reg_train = X_train.loc[train_pos_mask]
