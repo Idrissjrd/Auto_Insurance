@@ -19,11 +19,11 @@ import numpy as np
 import statsmodels.api as sm  # type: ignore
 from sklearn.metrics import mean_squared_error, r2_score  # type: ignore
 
-# --- Add Project Root to sys.path ---
+
 ROOT_DIR = Path(__file__).resolve().parents[3]
 if str(ROOT_DIR) not in sys.path:
     sys.path.append(str(ROOT_DIR))
-# --- End of sys.path modification ---
+
 
 try:
     from trustagence.engineering.engineering import engineering
@@ -34,7 +34,7 @@ except ImportError as e:
     print(f"Error: Could not import necessary modules. {e}")
     sys.exit(1)
 
-# --- CORRECTION : Ajout des features de risque ---
+
 FINAL_FEATURES = [
     "vehicle_age",
     "value_vehicle",
@@ -48,7 +48,7 @@ FINAL_FEATURES = [
     "seniority",
     "distribution_channel_0",
     "n_claims_history",
-    "r_claims_history",  # <-- LES AJOUTS IMPORTANTS
+    "r_claims_history",  
 ]
 
 
@@ -116,7 +116,7 @@ def evaluate_model() -> None:
     print(
         f"\nStep 5: Making predictions on {len(X_test_with_const)} unseen test rows..."
     )
-    # .predict() applique automatiquement l'exponentielle (l'inverse du log)
+   
     y_pred = results.predict(X_test_with_const)
 
     # 6. Calculate metrics

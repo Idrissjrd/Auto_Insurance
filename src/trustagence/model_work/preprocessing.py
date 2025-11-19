@@ -1,8 +1,8 @@
 """
 Shared Preprocessing Script for Modeling
 This file contains the function to prepare the data
-for both Lasso and BIC models, ensuring identical
-data is used for both.
+for all models, ensuring identical
+data is used.
 """
 
 import pandas as pd
@@ -40,6 +40,8 @@ def preprocess_data_for_modeling(
 
         df_processed = df.copy()
 
+    
+        
         # Creating Driver_Age
         if "date_birth" in df_processed.columns:
             df_processed["driver_age"] = (
@@ -68,41 +70,49 @@ def preprocess_data_for_modeling(
 
         print(f"Shape after feature creation: {df_processed.shape}")
 
+        # 1. Assign and Clean the target variable (y) FIRST 
         if target_column not in df_processed.columns:
             print(f"Error: Target column '{target_column}' not found.")
             return pd.DataFrame(), pd.DataFrame(), pd.Series(), pd.Series(), None, []
+        
+        # Drop rows where the target (e.g., 'lapse') is missing
+        original_count = len(df_processed)
+        df_processed.dropna(subset=[target_column], inplace=True)
+        print(f"Dropped {original_count - len(df_processed)} rows with missing target '{target_column}'.")
+
+        # Force 'lapse' to binary (0 or 1)
+        if target_column == 'lapse':
+            print("Forcing 'lapse' column to binary (0 = Active, 1 = Lapsed)...")
+            df_processed[target_column] = df_processed[target_column].apply(lambda x: 1 if x > 0 else 0)
+            print(f"New unique values in 'lapse': {df_processed[target_column].unique()}")
+        
         y = df_processed[target_column]
 
+        # 2. Define ALL columns to drop from the feature set (X)
         cols_to_drop = [
-            "id",
-            "date_start_contract",
-            "date_last_renewal",
-            "date_next_renewal",
-            "date_birth",
-            "date_driving_licence",
-            "date_lapse",
-            "year_matriculation",
-            "premium",
-            "n_claims_year",
-            "cost_claims_year",
-            "n_claims_history",
-            "r_claims_history",
-            "lapse",
+            "id", "date_start_contract", "date_last_renewal",
+            "date_next_renewal", "date_birth", "date_driving_licence",
+            "date_lapse", "year_matriculation",
+            
+            "premium", "n_claims_year", "cost_claims_year", "lapse",
         ]
 
+        
+        
+        if target_column == 'cost_claims_year' or target_column == 'had_a_claim':
+            print("Target is cost-related. Dropping 'history' features to prevent leakage.")
+            cols_to_drop.extend(['n_claims_history', 'r_claims_history'])
+        
+
+        # 3. Create X by dropping these columns
         X = df_processed.drop(
             columns=[col for col in cols_to_drop if col in df_processed.columns],
             errors="ignore",
         )
 
         categorical_features = [
-            "distribution_channel",
-            "payment",
-            "type_risk",
-            "area",
-            "second_driver",
-            "n_doors",
-            "type_fuel",
+            "distribution_channel", "payment", "type_risk",
+            "area", "second_driver", "n_doors", "type_fuel",
         ]
         categorical_features = [col for col in categorical_features if col in X.columns]
         numerical_features = [
@@ -110,6 +120,8 @@ def preprocess_data_for_modeling(
         ]
 
         print(f"Using {len(X.columns)} predictor columns.")
+        print(f"  Numerical: {numerical_features}")
+        print(f"  Categorical: {categorical_features}")
 
         # Splitting the data
         X_train, X_test, y_train, y_test = train_test_split(
@@ -139,7 +151,6 @@ def preprocess_data_for_modeling(
 
         print("Applying preprocessing pipeline (imputing, scaling, encoding)...")
 
-        # *only* the training data
         X_train_processed = preprocessor.fit_transform(X_train)
         X_test_processed = preprocessor.transform(X_test)
 

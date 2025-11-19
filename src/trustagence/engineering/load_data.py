@@ -1,3 +1,7 @@
+"""
+This module contains functions to load and preprocess the vehicle insurance dataset.
+"""
+
 import pandas as pd
 import streamlit as st
 from trustagence.engineering.engineering import engineering
