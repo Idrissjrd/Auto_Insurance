@@ -120,9 +120,9 @@ Published on July 30, 2024, by Josep Lledo and Jose M. Pavià.
 │   │    └── logo_trustagence.png
 │   └── style/
 │       └── style.css
-├── docs/
-│   └── flowchart.png 
 ├── src/
+|   ├── docs/
+│   |     └─ flowchart.png                      # The flow chart of the website
 │   ├── .dockerignore                         # Main application source code
 │   ├── __init__.py                           # Initialization of the src package
 │   ├── .gitkeep                              
