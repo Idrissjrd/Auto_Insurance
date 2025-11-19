@@ -107,12 +107,20 @@ Published on July 30, 2024, by Josep Lledo and Jose M. Pavià.
 
 ```text
 
-├── .devcontainer/                          # Centralized management of Docker files for development, build, and orchestration
+├── .devcontainer/                          # Centralized management of Docker files for development, build, and 
 │   ├── .dockerignore                        # Files and folders to ignore when building the Docker image
 │   ├── Dockerfile                           # Main Docker image for the project
 │   ├── README.Docker.md                      # Documentation for containers and their usage
-│   └── compose.yaml                          # Docker service orchestration
-├── src/                                     # Main application source code
+│   └── compose.yaml 
+├── assets/                  
+│   ├── logo/
+│   │    └── logo_trustagence.png
+│   └── style/
+│       └── style.css
+├── docs/
+│   └── flowchart.png 
+├── src/
+│   ├── .dockerignore                         # Main application source code
 │   ├── __init__.py                           # Initialization of the src package
 │   ├── .gitkeep                              
 │   ├── .DS_Store                              # macOS file (can be ignored)
@@ -136,13 +144,13 @@ Published on July 30, 2024, by Josep Lledo and Jose M. Pavià.
 │       ├── model/                            # Main predictive models
 │       │   ├── __init__.py
 │       │   ├── .gitkeep
+│       │   ├── churn_predictor.py
 │       │   ├── cost_predictor.py            # Cost prediction model
 │       │   └── premium_predictor.py         # Premium prediction model
 │       ├── model_work/                       # Experiments and models under development
 │       │   ├── __init__.py
 │       │   ├── .gitkeep
 │       │   ├── docs/                         # Graphs and visuals from experiments
-│       │   │   ├── flow.png
 │       │   │   ├── lasso_coef_path.png
 │       │   │   ├── lasso_coef_path_cost_claims.png
 │       │   │   ├── lasso_coef_path_premium.png
@@ -160,12 +168,25 @@ Published on July 30, 2024, by Josep Lledo and Jose M. Pavià.
 │       │   ├── preprocessing.py
 │       │   └── preprocessing_premium.py
 │       ├── models_docs/                       # Saved models and preprocessing objects
+│       │   ├── claim_classifier.joblib
+│       │   ├── claim_classifier_lightgbm.joblib
 │       │   ├── cost_model.pkl
 │       │   ├── cost_model_features.json
 │       │   ├── cost_preprocessor.joblib
+│       │   ├── lasso_coef_path_severity.png
+│       │   ├── lasso_cv_curve_servity.png
+│       │   ├── log_logistic_regression_1.png
 │       │   ├── premium_model.pkl
 │       │   ├── premium_model_features.json
-│       │   └── premium_preprocessor.joblib
+│       │   ├── premium_preprocessor.joblib
+│       │   ├── preprocessor_lightgbm.joblib
+│       │   ├── rf_chrun_model.pkl
+│       │   ├── rf_chrun_model_features.json
+│       │   ├── rf_chrun_model_roc_curve.png
+│       │   ├── rf_chrun_preprocessor.joblib
+│       │   ├── scaler.joblib
+│       │   ├── severity_lasso.joblib
+│       │   └── severity_lasso_joblib
 │       └── tools/                             # Reusable utility functions
 │           ├── __init__.py
 │           ├── .gitkeep
