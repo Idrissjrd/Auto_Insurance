@@ -19,11 +19,11 @@ except ImportError:
     )
     sys.exit(1)
 
-# --- Add Project Root to sys.path to allow for src imports ---
+
 ROOT_DIR = str(Path(__file__).resolve().parents[3])
 if ROOT_DIR not in sys.path:
     sys.path.append(ROOT_DIR)
-# --- End of sys.path modification ---
+
 
 try:
     from trustagence.engineering.engineering import engineering
@@ -50,7 +50,6 @@ def perform_bic_selection(X, y):
 
     X_const = sm.add_constant(pd.DataFrame(index=X.index), prepend=True)
     try:
-        # --- CHANGE 1: Use Gamma family for Premiums ---
         baseline_model = sm.GLM(
             y, X_const, family=sm.families.Gamma(link=sm.families.links.log())
         ).fit()
@@ -77,7 +76,6 @@ def perform_bic_selection(X, y):
             X_step = sm.add_constant(X_step, prepend=True)
 
             try:
-                # --- CHANGE 2: Use Gamma family for Premiums ---
                 model = sm.GLM(
                     y, X_step, family=sm.families.Gamma(link=sm.families.links.log())
                 )
@@ -121,7 +119,7 @@ def main():
 
     # 2. Apply shared preprocessing
     print("Step 2: Applying shared preprocessing...")
-    # --- THIS IS THE CHANGE ---
+
     # The target_column is now 'premium'
     X_train, X_test, y_train, y_test = preprocess_data_for_modeling(
         base_df, target_column="premium"

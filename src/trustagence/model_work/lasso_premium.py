@@ -38,9 +38,9 @@ RANDOM_STATE = 42
 
 
 def run_lasso(X, y):
-    """Exécute un LASSO avec validation croisée et affiche les résultats."""
+    """Performs a LASSO with cross-validation and displays the results."""
 
-    print("\n--- Calcul du chemin des coefficients (lasso_path) ---")
+    print("\n--- Calculation of the coefficient path (lasso_path) ---")
     alphas, coefs, _ = lasso_path(X, y, alphas=None, max_iter=5000, verbose=False)
 
     plt.figure(figsize=(8, 6))
@@ -48,12 +48,12 @@ def run_lasso(X, y):
         plt.plot(np.log10(alphas), coefs[i, :])
     plt.xlabel("log10(lambda)")
     plt.ylabel("Coefficient")
-    plt.title("Chemin des coefficients — LASSO sur 'premium'")
+    plt.title("Path of coefficients — LASSO on 'premium'")
     plt.tight_layout()
     plt.savefig("lasso_coef_path_premium.png", bbox_inches="tight")
     plt.close()
 
-    print("\n--- Validation croisée (LassoCV) ---")
+    print("\n--- Cross-validation (LassoCV) ---")
     lasso_cv = LassoCV(
         cv=CV_FOLDS, random_state=RANDOM_STATE, n_alphas=100, max_iter=5000, n_jobs=-1
     )
@@ -72,18 +72,18 @@ def run_lasso(X, y):
     )
     plt.xlabel("log10(lambda)")
     plt.ylabel("MSE (CV)")
-    plt.title("Validation croisée — LASSO (premium)")
+    plt.title("Cross-validation— LASSO (premium)")
     plt.legend()
     plt.tight_layout()
     plt.savefig("lasso_cv_curve_premium.png", bbox_inches="tight")
     plt.close()
 
-    print("\n=== Résumé LASSO (premium) ===")
+    print("\n=== LASSO summary (premium) ===")
     print(f"λ.min (alpha*)   : {lambda_min:.6g}")
     print(f"CV MSE (min)     : {best_mse:.6g}")
     print(f"CV RMSE (min)    : {best_rmse:.6g}")
     print(
-        f"Nb de features non nulles : {(lasso_cv.coef_ != 0).sum()} / {len(lasso_cv.coef_)}"
+        f"Nomber of features that are not zero : {(lasso_cv.coef_ != 0).sum()} / {len(lasso_cv.coef_)}"
     )
 
     return lasso_cv

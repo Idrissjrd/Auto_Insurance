@@ -112,9 +112,8 @@ def train_and_save_model():
     final_model_results.save(MODEL_PATH)
     print(f"✅ Saved model → {MODEL_PATH}")
 
-    # -------------------------------------------------------
-    # ✅ SAVE MODEL EXOG NAMES → REQUIRED FOR STREAMLIT
-    # -------------------------------------------------------
+    # SAVE MODEL EXOG NAMES → REQUIRED FOR STREAMLIT
+
     try:
         with open(FEATURES_PATH, "w") as f:
             json.dump(final_model_results.model.exog_names, f, indent=2)
