@@ -15,28 +15,23 @@
 def calculate_ltv(expected_profit, churn_probability):
     """
     Calculates Customer Lifetime Value.
-
-    Parameters
-    ----------
-    expected_profit : float
-        Annual expected profit per customer.
-    churn_probability : float
-        Probability (0–1) that the customer will churn.
-
-    Returns
-    -------
-    float
-        Estimated Lifetime Value.
     """
 
+    # --- TYPE CHECKS ---
+    if not isinstance(expected_profit, (int, float)):
+        raise TypeError("Expected profit must be a number.")
+    if not isinstance(churn_probability, (int, float)):
+        raise TypeError("Churn probability must be numeric.")
+
+    # --- VALUE CHECKS ---
+    if expected_profit < 0:
+        raise ValueError("Expected profit cannot be negative.")
+
     if churn_probability <= 0:
-        # Avoid infinite or invalid values
         churn_probability = 0.01
 
     if churn_probability > 1:
         raise ValueError("Churn probability must be between 0 and 1.")
 
     return expected_profit / churn_probability
-if expected_profit < 0:
-        raise ValueError("Expected profit cannot be negative.")
 
