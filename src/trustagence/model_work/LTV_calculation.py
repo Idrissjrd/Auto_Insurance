@@ -10,6 +10,30 @@
 # The idea is that if a customer is unlikely to churn,they are expected to stay longer,so their lifetime value is higher.
 # For example,a customer with €50 annual profit and a 5% churn probability (LTV ≈ 1000) is more valuable than a customer with €100 annual
 # profit but a 60% churn probability (LTV ≈ 167).
+
+
 def calculate_ltv(expected_profit, churn_probability):
-    """Compute Lifetime Value (LTV)."""
-    pass
+    """
+    Calculates Customer Lifetime Value.
+
+    Parameters
+    ----------
+    expected_profit : float
+        Annual expected profit per customer.
+    churn_probability : float
+        Probability (0–1) that the customer will churn.
+
+    Returns
+    -------
+    float
+        Estimated Lifetime Value.
+    """
+
+    if churn_probability <= 0:
+        # Avoid infinite or invalid values
+        churn_probability = 0.01
+
+    if churn_probability > 1:
+        raise ValueError("Churn probability must be between 0 and 1.")
+
+    return expected_profit / churn_probability
