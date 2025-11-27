@@ -305,7 +305,7 @@ def cost_predictor() -> None:
         else:
             ltv_value = None
 
-  # =============================================================================
+        # =============================================================================
         # DISPLAY RESULTS
         # =============================================================================
         st.subheader("📊 Actuarial Risk Metrics")
@@ -334,4 +334,3 @@ def cost_predictor() -> None:
 
     except Exception as e:
         st.error(f"Error during prediction: {e}")
-      
