@@ -305,4 +305,33 @@ def cost_predictor() -> None:
         else:
             ltv_value = None
 
-       
+  # =============================================================================
+        # DISPLAY RESULTS
+        # =============================================================================
+        st.subheader("📊 Actuarial Risk Metrics")
+
+        c = st.columns(4)
+        c[0].metric("Claim Probability", f"{probability_of_claim*100:,.1f}%")
+        c[1].metric("Predicted Severity", f"€{predicted_severity:,.2f}")
+        c[2].metric("Expected Annual Cost", f"€{expected_cost:,.2f}")
+        c[3].metric(
+            "Churn Probability" if churn_probability is not None else "Churn",
+            f"{churn_probability*100:,.1f}%" if churn_probability else "N/A",
+        )
+
+        st.subheader("💰 Profitability & LTV")
+        p1, p2, p3 = st.columns(3)
+        p1.metric("Predicted Premium", f"€{proposed_premium:,.2f}")
+        p2.metric("Expected Annual Profit", f"€{pure_profit:,.2f}")
+        p3.metric(
+            "Lifetime Value (LTV)", "€{:.2f}".format(ltv_value) if ltv_value else "N/A"
+        )
+
+        if pure_profit > 0:
+            st.success(f"✔️ Deal is profitable — Margin: {profit_margin_pct:,.1f}%")
+        else:
+            st.error("❌ Deal is NOT profitable.")
+
+    except Exception as e:
+        st.error(f"Error during prediction: {e}")
+      
