@@ -34,4 +34,3 @@ def calculate_ltv(expected_profit, churn_probability):
         raise ValueError("Churn probability must be between 0 and 1.")
 
     return expected_profit / churn_probability
-
