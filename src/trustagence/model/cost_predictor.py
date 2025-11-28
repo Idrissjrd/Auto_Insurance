@@ -4,7 +4,7 @@ This script loads the full two-part (Frequency-Severity) model
 to predict the expected annual cost for a client and calculates profitability.
 
 It automatically fetches the Proposed Premium from the premium_predictor model,
-and now includes a prediction for Policy Lapse Risk (Churn) and also LTV calculation (Expected Profit / Churn Probability).
+and now includes a prediction for Policy Lapse Risk (Churn) and LTV.
 """
 
 from __future__ import annotations
@@ -16,10 +16,7 @@ import streamlit as st
 import numpy as np
 import statsmodels.api as sm
 
-from src.trustagence.model_work.LTV_calculation import calculate_ltv
-# =============================================================================
-# PATHS
-# =============================================================================
+from trustagence.model_work.LTV_calculation import calculate_ltv
 
 HERE = Path(__file__).resolve()
 ROOT_DIR = HERE.parents[3]
@@ -32,7 +29,6 @@ POSSIBLE_PATHS = [
 ]
 MODELS_DOCS_DIR = next((p for p in POSSIBLE_PATHS if p.exists()), None)
 
-# Model stems
 FREQ_MODEL_STEM = "claim_classifier_lightgbm"
 FREQ_PREPROCESSOR_STEM = "preprocessor_lightgbm"
 SEV_MODEL_STEM = "severity_regressor_lightgbm"
@@ -45,11 +41,6 @@ PREMIUM_MODEL_EXT = ".pkl"
 CHURN_MODEL_STEM = "rf_churn_model"
 CHURN_PREPROCESSOR_STEM = "rf_churn_preprocessor"
 CHURN_MODEL_EXT = ".pkl"
-
-
-# =============================================================================
-# MODEL HELPERS
-# =============================================================================
 
 
 def get_model_features(model):
@@ -84,6 +75,11 @@ def load_cost_models():
     models = {}
 
     try:
+        if not freq_model_path.exists(): 
+            raise FileNotFoundError(f"Frequency model not found at: {freq_model_path}")
+        if not sev_model_path.exists(): 
+            raise FileNotFoundError(f"Severity model not found at: {sev_model_path}")
+        
         # Frequency + preprocessor
         models["freq_model"] = joblib.load(freq_model_path)
         models["freq_preprocessor"] = joblib.load(freq_prep_path)
@@ -97,8 +93,12 @@ def load_cost_models():
         if premium_model_path.exists():
             try:
                 models["premium_model"] = sm.load_results(str(premium_model_path))
-            except Exception:
-                models["premium_model"] = sm.load(str(premium_model_path))
+            except Exception as e:
+                try:
+                    models["premium_model"] = sm.load(str(premium_model_path)) 
+                except Exception as load_e:
+                    st.error(f"Failed to load Premium Model: {e} and {load_e}")
+                    return models 
 
             models["premium_preprocessor"] = joblib.load(premium_prep_path)
             models["premium_features"] = list(models["premium_model"].params.index)
@@ -135,10 +135,7 @@ def align_columns(df, expected_features):
     return X_final
 
 
-# =============================================================================
-# PREMIUM PREDICTOR
-# =============================================================================
-
+# Premium predictor
 
 def get_predicted_premium(input_data, models) -> float:
     """Predict premium using GLM."""
@@ -175,12 +172,21 @@ def get_predicted_premium(input_data, models) -> float:
         return 0.0
 
 
-# =============================================================================
-# MAIN STREAMLIT PAGE
-# =============================================================================
+# Streamlit page
 
 
 def cost_predictor() -> None:
+    st.markdown(
+        """
+        <style>
+        div[data-testid="stMetricValue"] { color: #000000 !important; }
+        div[data-testid="stMetricLabel"] { color: #333333 !important; }
+        .stAlert { margin-top: 15px; } 
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
+
     st.markdown("### 🔍 Expected Annual Cost & Profitability Analysis")
 
     models = load_cost_models()
@@ -188,9 +194,8 @@ def cost_predictor() -> None:
         st.warning("⚠️ Models missing.")
         return
 
-    # -------------------------------
-    # INPUT FORM
-    # -------------------------------
+    # Input form
+    
     with st.form("prediction_form_cost"):
         st.subheader("Vehicle Information")
         col1, col2 = st.columns(2)
@@ -198,11 +203,21 @@ def cost_predictor() -> None:
         with col1:
             value_vehicle = st.number_input("Vehicle Value (€)", 500, 100000, 20000)
             vehicle_age = st.slider("Vehicle Age", 0, 40, 5)
-            type_risk = st.selectbox("Vehicle Type", [1, 2, 3, 4])
+            
+            type_risk = st.selectbox(
+                "Vehicle Type", 
+                [1, 2, 3, 4],
+                format_func=lambda x: {1: "Motorcycle", 2: "Van", 3: "Car", 4: "Agricultural"}.get(x, str(x))
+            )
 
         with col2:
             power = st.number_input("Power (HP)", 40, 500, 110)
-            type_fuel = st.selectbox("Fuel Type", [0, 1, 2])
+            
+            type_fuel = st.selectbox(
+                "Fuel Type", 
+                [1, 2, 0], 
+                format_func=lambda x: {1: "Gasoline", 2: "Diesel", 0: "Other"}.get(x, str(x))
+            )
             n_doors = st.selectbox("Number of Doors", [0, 2, 3, 4, 5, 6])
 
         st.subheader("Driver & Contract")
@@ -211,12 +226,26 @@ def cost_predictor() -> None:
         with col3:
             driver_age = st.slider("Driver Age", 18, 90, 35)
             driving_experience = st.slider("Driving Experience", 0, 72, 15)
-            area = st.radio("Area", [0, 1])
-            lapse = st.radio("Previous Contract Lapse?", [0, 1])
+            
+            area = st.radio(
+                "Area", 
+                [0, 1],
+                format_func=lambda x: {0: "Rural", 1: "Urban"}.get(x, str(x))
+            )
+            
+            lapse = st.radio(
+                "Previous Contract Lapse?", 
+                [0, 1],
+                format_func=lambda x: {0: "No", 1: "Yes"}.get(x, str(x))
+            )
 
         with col4:
             seniority = st.slider("Seniority (years)", 0, 50, 3)
-            second_driver = st.radio("Second Driver?", [0, 1])
+            second_driver = st.radio(
+                "Second Driver?", 
+                [0, 1],
+                format_func=lambda x: {0: "No", 1: "Yes"}.get(x, str(x))
+            )
             n_claims_history = st.number_input("Past Claims", 0, 10, 0)
 
         submitted = st.form_submit_button("Run Analysis")
@@ -228,9 +257,7 @@ def cost_predictor() -> None:
         n_claims_history / driving_experience if driving_experience > 0 else 0
     )
 
-    # -------------------------------
-    # BUILD INPUT DATAFRAME
-    # -------------------------------
+    # Input DF
     input_data = pd.DataFrame(
         {
             "value_vehicle": [value_vehicle],
@@ -259,21 +286,21 @@ def cost_predictor() -> None:
     )
 
     try:
-        # ========== FREQUENCY ==========
+        # Frequency
         freq_proc = models["freq_preprocessor"].transform(input_data)
         raw_cols = models["freq_preprocessor"].get_feature_names_out()
         df_freq = pd.DataFrame(freq_proc, columns=clean_feature_names(raw_cols))
         freq_final = align_columns(df_freq, models["freq_features"])
         probability_of_claim = models["freq_model"].predict_proba(freq_final)[0, 1]
 
-        # ========== SEVERITY ==========
+        # Severity
         sev_final = align_columns(df_freq, models["sev_features"])
         log_sev = models["sev_model"].predict(sev_final)
         predicted_severity = float(np.expm1(log_sev[0]))
 
         expected_cost = probability_of_claim * predicted_severity
 
-        # ========== CHURN ==========
+        # Churn
         if "churn_model" in models:
             churn_proc = models["churn_preprocessor"].transform(input_data)
             churn_raw = models["churn_preprocessor"].get_feature_names_out()
@@ -284,30 +311,26 @@ def cost_predictor() -> None:
         else:
             churn_probability = None
 
-        # ========== PREMIUM ==========
+        # Premium
         proposed_premium = get_predicted_premium(input_data, models)
 
-        # ========== PROFIT ==========
+        # Profit
         pure_profit = proposed_premium - expected_cost
-        profit_margin_pct = (
-            (pure_profit / proposed_premium) * 100 if proposed_premium > 0 else 0
-        )
 
-        # ========== LTV ==========
+        # LTV
         if churn_probability is not None:
             try:
                 ltv_value = calculate_ltv(
                     expected_profit=pure_profit,
                     churn_probability=churn_probability,
                 )
-            except Exception:
+            except Exception as e:
+                st.error(f"LTV calculation error: {e}")
                 ltv_value = None
         else:
             ltv_value = None
 
-        # =============================================================================
-        # DISPLAY RESULTS
-        # =============================================================================
+        # Display of results
         st.subheader("📊 Actuarial Risk Metrics")
 
         c = st.columns(4)
@@ -328,9 +351,9 @@ def cost_predictor() -> None:
         )
 
         if pure_profit > 0:
-            st.success(f"✔️ Deal is profitable — Margin: {profit_margin_pct:,.1f}%")
+            st.success(f"✔️ Deal is profitable — Pure Profit: €{pure_profit:,.2f}")
         else:
-            st.error("❌ Deal is NOT profitable.")
+            st.error(f"❌ Deal is NOT profitable — Expected loss: €{-pure_profit:,.2f}")
 
     except Exception as e:
         st.error(f"Error during prediction: {e}")
