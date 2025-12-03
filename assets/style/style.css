@@ -42,3 +42,60 @@ h4 {
 [data-testid="stSidebar"] [data-testid="stImage"] + div {
     border-bottom: none;
 }
+
+/* --- TYPOGRAPHIE & TITRES --- */
+h1 {
+    color: #1C1C1E;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+h2, h3 {
+    color: #3A3A3C;
+    font-weight: 600;
+}
+
+/* --- BOUTONS (Le bouton Run Analysis devient bleu Apple) --- */
+div.stButton > button {
+    background-color: #007AFF;
+    color: white;
+    border-radius: 8px;
+    padding: 0.6rem 1.2rem;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 2px 5px rgba(0, 122, 255, 0.2);
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+div.stButton > button:hover {
+    background-color: #0062CC;
+    box-shadow: 0 4px 8px rgba(0, 122, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+/* --- CARTES & EXPANDERS --- */
+div[data-testid="stExpander"] {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid #E5E5EA;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+/* --- MÉTRIQUES (Gros chiffres) --- */
+div[data-testid="stMetricValue"] {
+    font-size: 1.8rem !important;
+    color: #1C1C1E !important;
+    font-weight: 700;
+}
+
+div[data-testid="stMetricLabel"] {
+    font-size: 0.9rem !important;
+    color: #8E8E93 !important;
+}
+
+/* --- SIDEBAR --- */
+section[data-testid="stSidebar"] {
+    background-color: #F2F2F7;
+} 
