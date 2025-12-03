@@ -72,14 +72,14 @@ def display_sidebar():
 def show_home_page() -> None:
     st.markdown("<br>", unsafe_allow_html=True)
     
-    # Hero Section
+    # Hero Section avec Titre Animé
     st.markdown(
         """
-        <div style='text-align: center; padding: 40px 20px;'>
-            <h1 style='font-size: 3.5rem; font-weight: 800; color: #1C1C1E; margin-bottom: 10px; letter-spacing: -1px;'>
-                Optimize Your Risk, <span style='color: #007AFF;'>Maximize Your Trust</span>
+        <div style='text-align: center; padding: 50px 20px 30px 20px;'>
+            <h1 style='font-size: 3.8rem; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 20px;'>
+                <span class='hero-gradient-text'>Optimize Your Risk,<br>Maximize Your Trust</span>
             </h1>
-            <p style='font-size: 1.3rem; color: #6C6C70; max-width: 800px; margin: 0 auto; line-height: 1.6;'>
+            <p style='font-size: 1.25rem; color: #86868b; max-width: 750px; margin: 0 auto; font-weight: 400;'>
                 Advanced actuarial analytics and predictive modeling for precise pricing, 
                 claim severity estimation, and churn risk management.
             </p>
@@ -90,43 +90,42 @@ def show_home_page() -> None:
 
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # Value Proposition Columns
+    # Les 3 Colonnes Animées (Feature Cards)
     c1, c2, c3 = st.columns(3)
-    card_style_mini = "background: #F9F9F9; padding: 25px; border-radius: 12px; text-align: center; height: 100%; border: 1px solid #E5E5EA;"
 
     with c1:
         st.markdown(
-            f"""
-            <div style='{card_style_mini}'>
-                <h4 style='color: #1C1C1E; margin-bottom: 10px;'>Predictive Accuracy</h4>
-                <p style='font-size: 0.95rem; color: #555;'>Leveraging GLM and LightGBM models to deliver scientifically backed premium and cost estimations.</p>
+            """
+            <div class='feature-card'>
+                <h4>Predictive Accuracy</h4>
+                <p>Leveraging GLM and LightGBM models to deliver scientifically backed premium and cost estimations.</p>
             </div>
             """, unsafe_allow_html=True
         )
 
     with c2:
         st.markdown(
-            f"""
-            <div style='{card_style_mini}'>
-                <h4 style='color: #1C1C1E; margin-bottom: 10px;'>Risk Profiling</h4>
-                <p style='font-size: 0.95rem; color: #555;'>Deep segmentation of driver behaviors and vehicle characteristics to identify profitable segments.</p>
+            """
+            <div class='feature-card'>
+                <h4>Risk Profiling</h4>
+                <p>Deep segmentation of driver behaviors and vehicle characteristics to identify profitable segments.</p>
             </div>
             """, unsafe_allow_html=True
         )
 
     with c3:
         st.markdown(
-            f"""
-            <div style='{card_style_mini}'>
-                <h4 style='color: #1C1C1E; margin-bottom: 10px;'>Strategic Insight</h4>
-                <p style='font-size: 0.95rem; color: #555;'>Unified dashboarding to transform raw insurance data into actionable business intelligence.</p>
+            """
+            <div class='feature-card'>
+                <h4>Strategic Insight</h4>
+                <p>Unified dashboarding to transform raw insurance data into actionable business intelligence.</p>
             </div>
             """, unsafe_allow_html=True
         )
 
     st.markdown("<br><br>", unsafe_allow_html=True)
 
-    # Methodology Section (Wide Card)
+    # Methodology Section (Reste propre et statique pour le contraste)
     col_spacer_l, col_main, col_spacer_r = st.columns([1, 6, 1])
     with col_main:
         st.markdown(
@@ -139,21 +138,21 @@ def show_home_page() -> None:
                 border: 1px solid #F0F0F0;
             '>
                 <h3 style='font-weight: 700; color: #007AFF; margin-top: 0; margin-bottom: 20px;'>Methodology & Pipeline</h3>
-                <p style="color: #495057; line-height: 1.7; margin-bottom: 20px;">
+                <p style="color: #495057; line-height: 1.7; margin-bottom: 30px;">
                     The core of this application is built on a robust data science workflow, ensuring reliability from data ingestion to final prediction:
                 </p>
-                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: space-between;">
                     <div style="flex: 1; min-width: 200px;">
-                        <strong style="color: #333;">1. Exploratory Analysis</strong><br>
-                        <span style="font-size: 0.9rem; color: #666;">Distribution checks and correlation studies.</span>
+                        <strong style="color: #1C1C1E; font-size: 1.1rem;">1. Exploratory Analysis</strong><br>
+                        <span style="font-size: 0.95rem; color: #666;">Distribution checks and correlation studies.</span>
                     </div>
                     <div style="flex: 1; min-width: 200px;">
-                        <strong style="color: #333;">2. Feature Engineering</strong><br>
-                        <span style="font-size: 0.9rem; color: #666;">Advanced encoding and variable scaling.</span>
+                        <strong style="color: #1C1C1E; font-size: 1.1rem;">2. Feature Engineering</strong><br>
+                        <span style="font-size: 0.95rem; color: #666;">Advanced encoding and variable scaling.</span>
                     </div>
                     <div style="flex: 1; min-width: 200px;">
-                        <strong style="color: #333;">3. Multi-Model Stack</strong><br>
-                        <span style="font-size: 0.9rem; color: #666;">Gamma GLM, LightGBM, and Random Forest.</span>
+                        <strong style="color: #1C1C1E; font-size: 1.1rem;">3. Multi-Model Stack</strong><br>
+                        <span style="font-size: 0.95rem; color: #666;">Gamma GLM, LightGBM, and Random Forest.</span>
                     </div>
                 </div>
             </div>

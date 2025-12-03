@@ -377,3 +377,61 @@ div[style*="background-color: #fef2f2"] {
     50% { transform: translateY(-6px); }
     100% { transform: translateY(0px); }
 }
+
+/* --- ACCUEIL : TITRE & CARTES --- */
+
+/* 1. Titre Héro avec Dégradé Animé (Sombre vers Bleu Trust) */
+.hero-gradient-text {
+    background: linear-gradient(to right, #1C1C1E 20%, #007AFF 50%, #1C1C1E 80%);
+    background-size: 200% auto;
+    color: #1C1C1E;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 6s linear infinite;
+    font-weight: 800;
+}
+
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* 2. Cartes de Valeur (Les 3 colonnes) */
+.feature-card {
+    background: #FFFFFF;
+    padding: 30px 25px;
+    border-radius: 16px;
+    border: 1px solid #F0F0F0;
+    text-align: center;
+    height: 100%;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); /* Transition très fluide */
+    position: relative;
+    top: 0;
+}
+
+/* Effet au survol : Monte + Ombre + Bordure Bleue */
+.feature-card:hover {
+    top: -8px; /* Monte de 8px */
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.08); /* Ombre douce portée */
+    border-color: rgba(0, 122, 255, 0.3); /* Bordure bleutée subtile */
+}
+
+/* Titre dans la carte */
+.feature-card h4 {
+    margin-bottom: 15px;
+    color: #1C1C1E;
+    transition: color 0.3s ease;
+}
+
+.feature-card:hover h4 {
+    color: #007AFF; /* Le titre devient bleu au survol */
+}
+
+/* Texte dans la carte */
+.feature-card p {
+    font-size: 0.95rem;
+    color: #6e6e73;
+    line-height: 1.6;
+}
