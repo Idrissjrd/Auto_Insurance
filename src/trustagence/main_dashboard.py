@@ -113,7 +113,7 @@ def show_home_page() -> None:
                 <ul style="padding-left: 20px;">
                     <li><strong style="color: #333; font-weight: 700;">Exploratory Analysis (EDA):</strong> A deep investigation of distributions and correlations to uncover behavioral patterns affecting claim probability, pricing, and contract performance.</li>
                     <li><strong style="color: #333; font-weight: 700;">Feature Engineering:</strong> Transformation of raw inputs into optimized, model-ready features through encoding, scaling, and advanced variable construction.</li>
-                    <li><strong style="color: #333; font-weight: 700;">Predictive Modeling:</strong> Premium pricing is powered by a <strong>Gamma GLM</strong> with log link and BIC-selected features, claim severity is predicted with a <strong>two-stage LightGBM</strong> model, and lapse probability is estimated with a <strong>Random Forest classifier</strong>.</li>
+                    <li><strong style="color: #333; font-weight: 700;">Predictive Modeling:</strong> Premium pricing is powered by a <strong>Gamma GLM</strong>, claim severity by a <strong>Two-stage LightGBM</strong>, and lapse probability by a <strong>Random Forest</strong>.</li>
                 </ul>
             </div>
             """,
