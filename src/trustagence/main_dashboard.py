@@ -4,7 +4,7 @@ import os
 import base64
 from pathlib import Path
 
-# base
+# base analysis tools
 from trustagence.analysis.search_by_power import search_by_power
 from trustagence.analysis.search_by_type_and_power import search_by_type_and_power
 from trustagence.analysis.variable_analysis import variable_analysis
@@ -12,8 +12,8 @@ from trustagence.analysis.bivariate_analysis import bivariate_analysis
 from trustagence.analysis.search_by_vehicle_type import search_by_vehicle_type
 from trustagence.engineering.load_data import load_data
 
-# prediction
-from trustagence.model.cost_predictor import cost_predictor  # unique
+# Unified prediction model
+from trustagence.model.cost_predictor import cost_predictor 
 
 
 def get_base64_image(image_path_relative):
@@ -39,7 +39,10 @@ def configure_page():
         initial_sidebar_state="expanded",
     )
 
-    load_css("assets/style/style.css")
+    try:
+        load_css("assets/style/style.css")
+    except Exception:
+        pass # Evite l'erreur si le CSS n'est pas trouvé tout de suite
 
     hide_footer = """
     <style>
@@ -69,13 +72,15 @@ def display_sidebar():
         analysis_choice = st.sidebar.selectbox(
             "Choose a Tool:",
             [
-                "Analysis",
+                "Select a Tool",
+                "Analysis", # <--- Renommé comme demandé
                 "Basic Exploratory Analysis",
             ],
         )
         return analysis_choice
 
     return menu_selection
+
 
 # --- PAGE D'ACCUEIL ---
 
@@ -130,47 +135,36 @@ def show_analysis_hub(df: pd.DataFrame) -> None:
     st.markdown(
         """
         <p style='font-size: 1.1rem; color: #495057; text-align: justify;'>
-        Welcome to the Analysis Hub, your central command for data exploration and prediction. Here you can launch three primary <strong style='font-weight: 700;'>Predictive Models</strong> to assess financial risk and customer behavior, or dive deep into the data structure using the <strong style='font-weight: 700;'>Basic Exploratory Analysis</strong> tools. Select your desired tool from the sidebar menu to begin the analysis.
+        Welcome to the Analysis Hub. We have consolidated our predictive capabilities into a single, powerful engine alongside our exploratory tools.
         </p>
         """,
         unsafe_allow_html=True,
     )
 
-    card_style = "padding: 20px; border-radius: 12px; background-color: #FFFFFF; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); min-height: 250px;"
+    card_style = "padding: 20px; border-radius: 12px; background-color: #FFFFFF; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); min-height: 200px;"
 
-    # Section 1: Predictive Models
-    st.subheader("Predictive Models")
-    col1, col2, col3 = st.columns(3)
+    col1, col2 = st.columns(2)
 
+    # Section 1: Unified Analysis
     with col1:
+        st.subheader("Global Prediction Engine")
         st.markdown(
-            f"<div style='{card_style}'><h4>Insurance Premium Prediction</h4><p style='text-align: justify;'>Estimate the insurance premium for a new policy using a <strong style='color:#007AFF;'>Generalized Linear Model (Gamma)</strong> with log link and BIC-optimized features. This model ensures stable, interpretable, and actuarially robust pricing decisions.</p></div>",
+            f"<div style='{card_style}'><h4>Unified Risk & Profitability Analysis</h4><p style='text-align: justify;'>Launch the comprehensive analysis tool. This unified model simultaneously predicts <strong>Insurance Premium</strong>, <strong>Claim Severity</strong>, and <strong>Churn Risk</strong> to provide a complete financial overview (LTV & Profitability) of a potential policyholder without redundant data entry.</p></div>",
             unsafe_allow_html=True,
         )
-    with col2:
-        st.markdown(
-            f"<div style='{card_style}'><h4>Claim Cost Severity Prediction</h4><p style='text-align: justify;'>Predict the potential total cost severity of future claims using the high-performance <strong style='color:#007AFF;'>LightGBM Regressor</strong> (two-stage model: Probability × Severity). Essential for precise risk provisioning and actuarial reserves.</p></div>",
-            unsafe_allow_html=True,
-        )
-    with col3:
-        st.markdown(
-            f"<div style='{card_style}'><h4>Policy Lapse Risk Evaluation</h4><p style='text-align: justify;'>Assess contract cancellation likelihood using a <strong style='color:#007AFF;'>Random Forest Classifier</strong>. This model supports targeted retention strategies and early-warning detection of high-risk policyholders.</p></div>",
-            unsafe_allow_html=True,
-        )
-
-    st.markdown("<br>", unsafe_allow_html=True)
 
     # Section 2: Exploratory Tools
-    st.subheader("Exploratory Tools")
-    st.markdown(
-        f"""
-        <div style='{card_style}; border: 1px solid #34C759; background-color: #f6fff8;'>
-            <h4>Basic Exploratory Analysis</h4>
-            <p style='text-align: justify;'>Access detailed descriptive statistics, bivariate plots, and customized risk profiles. This foundation is key to understanding the underlying structure of the data and includes tools for <strong style='color:#34C759;'>Univariate, Bivariate, Power, and Vehicle Type Analyses</strong>. This ensures that all data patterns are fully explored before and after modeling.</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    with col2:
+        st.subheader("Exploratory Tools")
+        st.markdown(
+            f"""
+            <div style='{card_style}; border: 1px solid #34C759; background-color: #f6fff8;'>
+                <h4>Basic Exploratory Analysis</h4>
+                <p style='text-align: justify;'>Access detailed descriptive statistics, bivariate plots, and customized risk profiles. This foundation is key to understanding the underlying structure of the data and includes tools for <strong style='color:#34C759;'>Univariate, Bivariate, Power, and Vehicle Type Analyses</strong>.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
 
 def show_base_analysis_page(df: pd.DataFrame) -> None:
@@ -205,6 +199,7 @@ def show_base_analysis_page(df: pd.DataFrame) -> None:
 def show_global_analysis_page():
     st.title("Global Risk & Profitability Analysis")
     
+    # Rectangle explicatif (Card)
     st.markdown(
         """
         <div style='
@@ -229,7 +224,9 @@ def show_global_analysis_page():
         unsafe_allow_html=True
     )
     
+    # Appel du modèle unique (le cost_predictor modifié précédemment)
     cost_predictor()
+
 
 # --- ROUTER PRINCIPAL ---
 
@@ -241,7 +238,7 @@ def run_dashboard() -> None:
 
     df = load_data()
     if df is None or df.empty:
-        st.error("Could not load the dataset.")
+        st.error("⚠️ Could not load the dataset.")
         return
 
     st.markdown("<div style='padding-top: 10px;'></div>", unsafe_allow_html=True)
@@ -251,8 +248,8 @@ def run_dashboard() -> None:
     elif menu_choice == "Analysis Hub" or menu_choice == "Select a Tool":
         show_analysis_hub(df)
     
-    # Nouvelle route unique pour les modèles
-    elif menu_choice == "Global Risk & Profitability Analysis":
+    # Route pour l'analyse unique
+    elif menu_choice == "Analysis":
         show_global_analysis_page()
         
     elif menu_choice == "Basic Exploratory Analysis":
