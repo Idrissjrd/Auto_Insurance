@@ -204,6 +204,35 @@ def show_base_analysis_page(df: pd.DataFrame) -> None:
         search_by_type_and_power(df)
 
 
+def show_global_analysis_page():
+    st.title("Global Risk & Profitability Analysis")
+    
+    st.markdown(
+        """
+        <div style='
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #007AFF;
+            background-color: #F0F2F6;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        '>
+            <h4 style='color: #007AFF; margin-top: 0;'>How the Unified Prediction Engine Works</h4>
+            <p style='font-size: 0.95rem; margin-bottom: 10px;'>
+                This interface aggregates three advanced actuarial models into a single workflow to provide a 360° view of the policyholder:
+            </p>
+            <ul style='font-size: 0.95rem; margin-bottom: 0;'>
+                <li><strong>Premium Calculation:</strong> Uses a <em>Gamma GLM</em> to determine the fair market price based on risk factors.</li>
+                <li><strong>Severity Prediction:</strong> Uses a <em>Two-stage LightGBM</em> (Frequency × Cost) to estimate potential claim costs.</li>
+                <li><strong>Churn Risk:</strong> Uses a <em>Random Forest Classifier</em> to calculate the probability of policy lapse.</li>
+            </ul>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+    
+    cost_predictor()
+
 # --- ROUTER PRINCIPAL ---
 
 
