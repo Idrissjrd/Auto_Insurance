@@ -71,17 +71,13 @@ def display_sidebar():
         analysis_choice = st.sidebar.selectbox(
             "Choose a Tool:",
             [
-                "Select a Tool",
-                "Insurance Premium Prediction",
-                "Claim Cost Severity Prediction",
-                "Policy Lapse Risk Evaluation",
+                "Analysis",
                 "Basic Exploratory Analysis",
             ],
         )
         return analysis_choice
 
     return menu_selection
-
 
 # --- PAGE D'ACCUEIL ---
 
