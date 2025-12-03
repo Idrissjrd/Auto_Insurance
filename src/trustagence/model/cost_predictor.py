@@ -365,8 +365,47 @@ def cost_predictor() -> None:
         # 4. Expandeur : Verdict Final (Caché par défaut)
         with st.expander("seen Final Decision", expanded=False):
             if pure_profit > 0:
-                st.success(f"✔️ Deal is profitable — Pure Profit: €{pure_profit:,.2f}")
+                # Design pour PROFIT (Vert moderne)
+                st.markdown(
+                    f"""
+                    <div style="
+                        background-color: #ecfdf5;
+                        border: 1px solid #10b981;
+                        padding: 20px;
+                        border-radius: 10px;
+                        text-align: center;
+                        margin-bottom: 10px;
+                    ">
+                        <h3 style="color: #064e3b; margin: 0; padding-bottom: 10px; font-family: sans-serif;">✅ Deal is Profitable</h3>
+                        <p style="color: #047857; font-size: 1.1rem; margin: 0;">
+                            Estimated Pure Profit<br>
+                            <span style="font-size: 2.2rem; font-weight: 800; color: #059669;">€{pure_profit:,.2f}</span>
+                        </p>
+                    </div>
+                    """,
+                    unsafe_allow_html=True
+                )
             else:
-                st.error(f"❌ Deal is NOT profitable — Expected loss: €{-pure_profit:,.2f}")
+                # Design pour PERTE (Rouge moderne)
+                st.markdown(
+                    f"""
+                    <div style="
+                        background-color: #fef2f2;
+                        border: 1px solid #ef4444;
+                        padding: 20px;
+                        border-radius: 10px;
+                        text-align: center;
+                        margin-bottom: 10px;
+                    ">
+                        <h3 style="color: #7f1d1d; margin: 0; padding-bottom: 10px; font-family: sans-serif;">⚠️ Deal is NOT Profitable</h3>
+                        <p style="color: #b91c1c; font-size: 1.1rem; margin: 0;">
+                            Projected Loss<br>
+                            <span style="font-size: 2.2rem; font-weight: 800; color: #dc2626;">-€{-pure_profit:,.2f}</span>
+                        </p>
+                    </div>
+                    """,
+                    unsafe_allow_html=True
+                )
+
     except Exception as e:
         st.error(f"Error during prediction: {e}")
