@@ -130,130 +130,103 @@ def show_home_page() -> None:
 
 
 def show_analysis_hub(df: pd.DataFrame) -> None:
-    st.title("Analysis & Modeling Center Overview")
-    st.markdown("---")
-    st.markdown(
-        """
-        <p style='font-size: 1.1rem; color: #495057; text-align: justify;'>
-        Welcome to the Analysis Hub. We have consolidated our predictive capabilities into a single, powerful engine alongside our exploratory tools.
-        </p>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    card_style = "padding: 25px; border-radius: 12px; background-color: #FFFFFF; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); min-height: 250px;"
+    # Titre avec effet WOW (Classe CSS .gradient-text)
+    st.markdown("<h1 style='text-align: center; font-size: 3rem;'><span class='gradient-text'>Analysis & Modeling Center</span></h1>", unsafe_allow_html=True)
+    st.markdown("<p style='text-align: center; color: #6C6C70; margin-bottom: 40px;'>Central command for predictive intelligence and data exploration.</p>", unsafe_allow_html=True)
 
     col1, col2 = st.columns(2)
 
-    # Section 1: Unified Analysis
+    # --- CARTE 1 : GLOBAL PREDICTION ENGINE ---
     with col1:
-        st.subheader("Global Prediction Engine")
         st.markdown(
-            f"""
-            <div style='{card_style}'>
-                <h4 style='color: #007AFF;'>Unified Risk & Profitability Analysis</h4>
-                <p style='text-align: justify;'>Launch the comprehensive analysis tool. This unified model simultaneously predicts <strong>Insurance Premium</strong>, <strong>Claim Severity</strong>, and <strong>Churn Risk</strong> to provide a complete financial overview (LTV & Profitability) of a potential policyholder without redundant data entry.</p>
+            """
+            <div class='hub-card'>
+                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                    <span style="font-size: 2rem; margin-right: 15px;">🚀</span>
+                    <h3 style="margin: 0; color: #007AFF;">Global Prediction Engine</h3>
+                </div>
+                <h4 style="margin-top: 0; color: #1C1C1E;">Unified Risk & Profitability Analysis</h4>
+                <p style='text-align: justify; color: #495057; font-size: 0.95rem;'>
+                    Launch the comprehensive analysis tool. This unified model simultaneously predicts <strong>Insurance Premium</strong>, <strong>Claim Severity</strong>, and <strong>Churn Risk</strong> to provide a complete financial overview (LTV & Profitability).
+                </p>
+                <div style="margin-top: 20px; font-weight: 600; color: #007AFF; font-size: 0.9rem;">
+                    ➔ Ready to launch
+                </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-    # Section 2: Exploratory Tools
+    # --- CARTE 2 : EXPLORATORY TOOLS ---
     with col2:
-        st.subheader("Exploratory Tools")
         st.markdown(
-            f"""
-            <div style='{card_style}; border: 1px solid #34C759; background-color: #f6fff8;'>
-                <h4 style='color: #28a745;'>Basic Exploratory Analysis</h4>
-                <p style='text-align: justify;'>Access detailed descriptive statistics, bivariate plots, and customized risk profiles. This foundation is key to understanding the underlying structure of the data and includes tools for <strong>Univariate, Bivariate, Power, and Vehicle Type Analyses</strong>.</p>
+            """
+            <div class='hub-card' style='border-left: 5px solid #34C759 !important;'>
+                <style>.hub-card:hover::before { background: #34C759 !important; }</style>
+                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                    <span style="font-size: 2rem; margin-right: 15px;">📊</span>
+                    <h3 style="margin: 0; color: #34C759;">Exploratory Tools</h3>
+                </div>
+                <h4 style="margin-top: 0; color: #1C1C1E;">Basic Exploratory Analysis</h4>
+                <p style='text-align: justify; color: #495057; font-size: 0.95rem;'>
+                    Access detailed descriptive statistics, bivariate plots, and customized risk profiles. This foundation is key to understanding the underlying structure of the data using <strong>Univariate, Bivariate & Power Analyses</strong>.
+                </p>
+                <div style="margin-top: 20px; font-weight: 600; color: #34C759; font-size: 0.9rem;">
+                    ➔ Explore Data
+                </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-    # Section 3: Description commune des modèles (sous les colonnes)
-    st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown("### Underlying Predictive Intelligence")
-    st.markdown(
-        """
-        <div style='background-color: #F8F9FA; padding: 20px; border-radius: 10px; border-left: 5px solid #6c757d;'>
-            <p style="margin-bottom: 10px;">The <strong>Global Prediction Engine</strong> is powered by three distinct, state-of-the-art algorithms working in parallel:</p>
-            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                <div style="flex: 1; min-width: 250px;">
-                    <strong>1. Premium Calculation</strong><br>
-                    <span style="font-size: 0.9em; color: #555;">Powered by a <em>Gamma GLM</em> (Generalized Linear Model) with log link and BIC-optimized features for actuarially fair pricing.</span>
-                </div>
-                <div style="flex: 1; min-width: 250px;">
-                    <strong>2. Claim Severity</strong><br>
-                    <span style="font-size: 0.9em; color: #555;">Estimated using a <em>Two-stage LightGBM</em> approach (Frequency × Severity) to predict total expected cost with high precision.</span>
-                </div>
-                <div style="flex: 1; min-width: 250px;">
-                    <strong>3. Churn Risk</strong><br>
-                    <span style="font-size: 0.9em; color: #555;">Calculated via a <em>Random Forest Classifier</em> to assess the likelihood of policy lapse and inform retention strategies.</span>
-                </div>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-
-def show_base_analysis_page(df: pd.DataFrame) -> None:
-    st.title("Exploratory Dataset Analysis")
-    st.markdown("---")
-
-    menu = st.selectbox(
-        "Choose an analysis type:",
-        [
-            "Univariate Analysis (Variable Exploration)",
-            "Bivariate Analysis (Variable Relationships)",
-            "Analysis by Vehicle Power",
-            "Analysis by Vehicle Type",
-            "Analysis by Type and Power",
-        ],
-    )
-
-    st.divider()
-
-    if menu == "Univariate Analysis (Variable Exploration)":
-        variable_analysis(df)
-    elif menu == "Bivariate Analysis (Variable Relationships)":
-        bivariate_analysis(df)
-    elif menu == "Analysis by Vehicle Power":
-        search_by_power(df)
-    elif menu == "Analysis by Vehicle Type":
-        search_by_vehicle_type(df)
-    elif menu == "Analysis by Type and Power":
-        search_by_type_and_power(df)
-
-
-def show_global_analysis_page():
-    st.title("Global Risk & Profitability Analysis")
+    # --- SECTION : UNDERLYING INTELLIGENCE (GRID) ---
+    st.markdown("<br><br>", unsafe_allow_html=True)
+    st.markdown("<h3 style='text-align: center; margin-bottom: 25px;'>🧠 Underlying Predictive Intelligence</h3>", unsafe_allow_html=True)
     
-    # Rectangle explicatif (Card)
-    st.markdown(
-        """
-        <div style='
-            padding: 20px;
-            margin-bottom: 25px;
-            border-radius: 10px;
-            border-left: 5px solid #007AFF;
-            background-color: #F0F2F6;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        '>
-            <h4 style='color: #007AFF; margin-top: 0;'>How the Unified Prediction Engine Works</h4>
-            <p style='font-size: 0.95rem; margin-bottom: 10px;'>
-                This interface aggregates three advanced actuarial models into a single workflow to provide a 360° view of the policyholder:
-            </p>
-            <ul style='font-size: 0.95rem; margin-bottom: 0;'>
-                <li><strong>Premium Calculation:</strong> Uses a <em>Gamma GLM</em> to determine the fair market price based on risk factors.</li>
-                <li><strong>Severity Prediction:</strong> Uses a <em>Two-stage LightGBM</em> (Frequency × Cost) to estimate potential claim costs.</li>
-                <li><strong>Churn Risk:</strong> Uses a <em>Random Forest Classifier</em> to calculate the probability of policy lapse.</li>
-            </ul>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+    # Grid Layout pour les 3 modèles
+    m1, m2, m3 = st.columns(3)
+    
+    with m1:
+        st.markdown(
+            """
+            <div class='model-step-card'>
+                <div class='icon-box'>💰</div>
+                <h4 style='color: #333; margin-bottom: 10px;'>1. Premium Pricing</h4>
+                <p style='font-size: 0.85rem; color: #666;'>
+                    Powered by a <strong>Gamma GLM</strong> (Generalized Linear Model) with log link and BIC-optimized features for actuarially fair pricing.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    with m2:
+        st.markdown(
+            """
+            <div class='model-step-card'>
+                <div class='icon-box'>💥</div>
+                <h4 style='color: #333; margin-bottom: 10px;'>2. Claim Severity</h4>
+                <p style='font-size: 0.85rem; color: #666;'>
+                    Estimated using a <strong>Two-stage LightGBM</strong> approach (Frequency × Severity) to predict total expected cost with high precision.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    with m3:
+        st.markdown(
+            """
+            <div class='model-step-card'>
+                <div class='icon-box'>⏳</div>
+                <h4 style='color: #333; margin-bottom: 10px;'>3. Churn Risk</h4>
+                <p style='font-size: 0.85rem; color: #666;'>
+                    Calculated via a <strong>Random Forest Classifier</strong> to assess the likelihood of policy lapse and inform retention strategies.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
     
     # Appel du modèle unique
     cost_predictor()
