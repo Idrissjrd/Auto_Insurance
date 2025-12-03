@@ -18,7 +18,8 @@ dependencies = [
     "matplotlib>=3.10.7",
     "plotly>=6.4.0",
     "lightgbm",
-    "fonttools>=4.60.1",
+    "fonttools>=4.60.2",
+    "pip>=25.3",
 ]
 
 [dependency-groups]
