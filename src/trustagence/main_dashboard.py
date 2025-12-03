@@ -13,9 +13,7 @@ from trustagence.analysis.search_by_vehicle_type import search_by_vehicle_type
 from trustagence.engineering.load_data import load_data
 
 # prediction
-from trustagence.model.premium_predictor import premium_predictor  # 1
-from trustagence.model.cost_predictor import cost_predictor  # 2
-from trustagence.model.churn_predictor import churn_predictor  # 3
+from trustagence.model.cost_predictor import cost_predictor  # unique
 
 
 def get_base64_image(image_path_relative):
