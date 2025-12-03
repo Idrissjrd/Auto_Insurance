@@ -122,3 +122,20 @@ div[data-baseweb="select"] > div:focus-within {
     border-color: #007AFF !important;
     box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1) !important;
 }
+
+/* --- SLIDERS --- */
+/* La barre du slider */
+div[data-baseweb="slider"] div[role="slider"] {
+    background-color: #007AFF !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* La barre de progression remplie */
+div[data-baseweb="slider"] div[style*="background-color: rgb(255, 75, 75)"] {
+    background-color: #007AFF !important;
+}
+
+/* La barre de fond (partie vide) */
+div[data-baseweb="slider"] div[style*="background-color: rgb(240, 242, 246)"] {
+    background-color: #E5E5EA !important;
+}
