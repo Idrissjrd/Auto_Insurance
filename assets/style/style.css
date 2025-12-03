@@ -42,3 +42,396 @@ h4 {
 [data-testid="stSidebar"] [data-testid="stImage"] + div {
     border-bottom: none;
 }
+
+/* --- TYPOGRAPHIE & TITRES --- */
+h1 {
+    color: #1C1C1E;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+h2, h3 {
+    color: #3A3A3C;
+    font-weight: 600;
+}
+
+/* --- BOUTONS (Le bouton Run Analysis devient bleu Apple) --- */
+div.stButton > button {
+    background-color: #007AFF;
+    color: white;
+    border-radius: 8px;
+    padding: 0.6rem 1.2rem;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 2px 5px rgba(0, 122, 255, 0.2);
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+div.stButton > button:hover {
+    background-color: #0062CC;
+    box-shadow: 0 4px 8px rgba(0, 122, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+/* --- CARTES & EXPANDERS --- */
+div[data-testid="stExpander"] {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid #E5E5EA;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+/* --- MÉTRIQUES (Gros chiffres) --- */
+div[data-testid="stMetricValue"] {
+    font-size: 1.8rem !important;
+    color: #1C1C1E !important;
+    font-weight: 700;
+}
+
+div[data-testid="stMetricLabel"] {
+    font-size: 0.9rem !important;
+    color: #8E8E93 !important;
+}
+
+/* --- SIDEBAR --- */
+section[data-testid="stSidebar"] {
+    background-color: #F2F2F7;
+}
+
+/* --- INPUTS & SELECTBOX --- */
+/* Cible les champs de texte, nombres et listes déroulantes */
+div[data-baseweb="input"] > div,
+div[data-baseweb="select"] > div {
+    background-color: #FFFFFF;
+    border-radius: 8px !important;
+    border: 1px solid #E5E5EA !important;
+    transition: box-shadow 0.2s;
+}
+
+/* Effet au survol (Hover) */
+div[data-baseweb="input"] > div:hover,
+div[data-baseweb="select"] > div:hover {
+    border-color: #007AFF !important;
+}
+
+/* Effet quand on écrit dedans (Focus) */
+div[data-baseweb="input"] > div:focus-within,
+div[data-baseweb="select"] > div:focus-within {
+    border-color: #007AFF !important;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1) !important;
+}
+
+/* --- SLIDERS --- */
+/* La barre du slider */
+div[data-baseweb="slider"] div[role="slider"] {
+    background-color: #007AFF !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* La barre de progression remplie */
+div[data-baseweb="slider"] div[style*="background-color: rgb(255, 75, 75)"] {
+    background-color: #007AFF !important;
+}
+
+/* La barre de fond (partie vide) */
+div[data-baseweb="slider"] div[style*="background-color: rgb(240, 242, 246)"] {
+    background-color: #E5E5EA !important;
+}
+
+/* --- RADIO BUTTONS --- */
+div[data-baseweb="radio"] {
+    gap: 10px; /* Espace entre les options */
+}
+
+/* Le cercle du bouton radio */
+div[data-baseweb="radio"] div[aria-checked="true"] {
+    background-color: #007AFF !important; /* Cercle intérieur bleu */
+    border-color: #007AFF !important;
+}
+
+/* --- SCROLLBAR PERSONNALISÉE --- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F8F9FA;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #C7C7CC;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #A1A1AA;
+}
+
+/* --- ALERTES (Succès, Erreur, Info) --- */
+div[data-baseweb="notification"] {
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border: none; /* Enlève la bordure par défaut */
+}
+
+/* Icônes dans les alertes */
+div[data-baseweb="notification"] svg {
+    height: 1.2rem;
+    width: 1.2rem;
+}
+
+/* --- ANIMATION DES EXPANDERS (BOUTONS DÉROULANTS) --- */
+
+/* État normal : on définit la vitesse de transition */
+div[data-testid="stExpander"] {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 1px solid #E5E5EA; /* Bordure discrète de base */
+}
+
+/* État survolé (Hover) : mouvement et ombre */
+div[data-testid="stExpander"]:hover {
+    transform: translateY(-4px); /* Soulève le bloc de 4 pixels vers le haut */
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1) !important; /* Ombre plus large et douce */
+    border-color: #007AFF; /* La bordure devient bleue au survol */
+    cursor: pointer; /* Change le curseur pour montrer que c'est cliquable */
+}
+
+/* --- ANIMATION DES CARTES ACCUEIL --- */
+
+.home-card {
+    transition: all 0.3s ease;
+}
+
+.home-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* --- EFFET SUR LES MÉTRIQUES --- */
+div[data-testid="stMetric"] {
+    padding: 10px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    background-color: #F2F2F7; /* Fond gris très clair au survol du chiffre */
+}
+
+/* --- ANIMATION D'ENTRÉE GLOBALE --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.stApp {
+    animation-name: fadeInUp;
+    animation-duration: 0.8s;
+    animation-fill-mode: both;
+}
+
+/* --- ANIMATION BOUTON ACTION --- */
+div.stButton > button {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+div.stButton > button:hover {
+    transform: scale(1.02); /* Grossit de 2% */
+    background: linear-gradient(90deg, #007AFF 0%, #00C6FF 100%); /* Dégradé moderne */
+    box-shadow: 0 10px 20px rgba(0, 122, 255, 0.3); /* Ombre portée lumineuse */
+}
+
+div.stButton > button:active {
+    transform: scale(0.98); /* S'enfonce au clic */
+    box-shadow: 0 2px 5px rgba(0, 122, 255, 0.2);
+}
+
+/* --- ANIMATION SIDEBAR LIENS --- */
+section[data-testid="stSidebar"] a {
+    transition: transform 0.2s ease, color 0.2s ease;
+    border-radius: 5px;
+}
+
+section[data-testid="stSidebar"] a:hover {
+    transform: translateX(8px); /* Glisse de 8px vers la droite */
+    background-color: rgba(0, 122, 255, 0.1); /* Fond bleu très léger */
+    color: #007AFF !important; /* Texte devient bleu */
+}
+
+/* --- MICRO-INTERACTION INPUTS --- */
+div[data-baseweb="input"] > div,
+div[data-baseweb="select"] > div {
+    transition: all 0.3s ease;
+}
+
+/* Quand on clique dedans */
+div[data-baseweb="input"] > div:focus-within,
+div[data-baseweb="select"] > div:focus-within {
+    transform: scale(1.01); /* Légère expansion */
+    background-color: #FAFAFA;
+}
+
+/* --- ANIMATION POP POUR LE RÉSULTAT --- */
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.8); }
+    70% { transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* On cible les divs colorées que nous avons créées (verte et rouge) */
+div[style*="background-color: #ecfdf5"],
+div[style*="background-color: #fef2f2"] {
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* --- LE "WOW" FACTOR : ANALYSE HUB --- */
+
+/* 1. Titre en Dégradé Animé */
+.gradient-text {
+    background: linear-gradient(45deg, #1C1C1E, #007AFF, #5AC8FA);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 3s ease infinite;
+    font-weight: 800;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 2. Cartes "Glassmorphism" (Effet verre dépoli) */
+.hub-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Effet rebond */
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Barre de couleur latérale animée */
+.hub-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 6px;
+    height: 100%;
+    background: #007AFF;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.4s ease;
+}
+
+.hub-card:hover::before {
+    transform: scaleY(1);
+}
+
+.hub-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    background: #FFFFFF;
+}
+
+/* 3. Les Cartes des 3 Modèles (Pipeline) */
+.model-step-card {
+    background: linear-gradient(145deg, #ffffff, #f0f2f5);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #E5E5EA;
+    transition: all 0.3s ease;
+    text-align: center;
+    height: 100%;
+}
+
+.model-step-card:hover {
+    border-color: #007AFF;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 122, 255, 0.15);
+}
+
+.icon-box {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+}
+
+/* --- ACCUEIL : TITRE & CARTES --- */
+
+/* 1. Titre Héro avec Dégradé Animé (Sombre vers Bleu Trust) */
+.hero-gradient-text {
+    background: linear-gradient(to right, #1C1C1E 20%, #007AFF 50%, #1C1C1E 80%);
+    background-size: 200% auto;
+    color: #1C1C1E;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 6s linear infinite;
+    font-weight: 800;
+}
+
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* 2. Cartes de Valeur (Les 3 colonnes) */
+.feature-card {
+    background: #FFFFFF;
+    padding: 30px 25px;
+    border-radius: 16px;
+    border: 1px solid #F0F0F0;
+    text-align: center;
+    height: 100%;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); /* Transition très fluide */
+    position: relative;
+    top: 0;
+}
+
+/* Effet au survol : Monte + Ombre + Bordure Bleue */
+.feature-card:hover {
+    top: -8px; /* Monte de 8px */
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.08); /* Ombre douce portée */
+    border-color: rgba(0, 122, 255, 0.3); /* Bordure bleutée subtile */
+}
+
+/* Titre dans la carte */
+.feature-card h4 {
+    margin-bottom: 15px;
+    color: #1C1C1E;
+    transition: color 0.3s ease;
+}
+
+.feature-card:hover h4 {
+    color: #007AFF; /* Le titre devient bleu au survol */
+}
+
+/* Texte dans la carte */
+.feature-card p {
+    font-size: 0.95rem;
+    color: #6e6e73;
+    line-height: 1.6;
+}
