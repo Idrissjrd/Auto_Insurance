@@ -243,7 +243,7 @@ def run_dashboard() -> None:
 
     df = load_data()
     if df is None or df.empty:
-        st.error("⚠️ Could not load the dataset.")
+        st.error("Could not load the dataset.")
         return
 
     st.markdown("<div style='padding-top: 10px;'></div>", unsafe_allow_html=True)
@@ -252,15 +252,11 @@ def run_dashboard() -> None:
         show_home_page()
     elif menu_choice == "Analysis Hub" or menu_choice == "Select a Tool":
         show_analysis_hub(df)
-    elif menu_choice == "Insurance Premium Prediction":
-        st.title("Model: Insurance Premium Prediction")
-        premium_predictor()
-    elif menu_choice == "Claim Cost Severity Prediction":
-        st.title("Model: Claim Cost Severity Prediction")
-        cost_predictor()
-    elif menu_choice == "Policy Lapse Risk Evaluation":
-        st.title("Model: Policy Lapse Risk Evaluation")
-        churn_predictor()
+    
+    # Nouvelle route unique pour les modèles
+    elif menu_choice == "Global Risk & Profitability Analysis":
+        show_global_analysis_page()
+        
     elif menu_choice == "Basic Exploratory Analysis":
         show_base_analysis_page(df)
     else:
