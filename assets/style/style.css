@@ -150,3 +150,22 @@ div[data-baseweb="radio"] div[aria-checked="true"] {
     background-color: #007AFF !important; /* Cercle intérieur bleu */
     border-color: #007AFF !important;
 }
+
+/* --- SCROLLBAR PERSONNALISÉE --- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F8F9FA; 
+}
+
+::-webkit-scrollbar-thumb {
+    background: #C7C7CC; 
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #A1A1AA; 
+}
