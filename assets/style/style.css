@@ -254,3 +254,15 @@ div.stButton > button:active {
     transform: scale(0.98); /* S'enfonce au clic */
     box-shadow: 0 2px 5px rgba(0, 122, 255, 0.2);
 }
+
+/* --- ANIMATION SIDEBAR LIENS --- */
+section[data-testid="stSidebar"] a {
+    transition: transform 0.2s ease, color 0.2s ease;
+    border-radius: 5px;
+}
+
+section[data-testid="stSidebar"] a:hover {
+    transform: translateX(8px); /* Glisse de 8px vers la droite */
+    background-color: rgba(0, 122, 255, 0.1); /* Fond bleu très léger */
+    color: #007AFF !important; /* Texte devient bleu */
+}
