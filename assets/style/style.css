@@ -98,7 +98,7 @@ div[data-testid="stMetricLabel"] {
 /* --- SIDEBAR --- */
 section[data-testid="stSidebar"] {
     background-color: #F2F2F7;
-} 
+}
 
 /* --- INPUTS & SELECTBOX --- */
 /* Cible les champs de texte, nombres et listes déroulantes */
@@ -158,16 +158,16 @@ div[data-baseweb="radio"] div[aria-checked="true"] {
 }
 
 ::-webkit-scrollbar-track {
-    background: #F8F9FA; 
+    background: #F8F9FA;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #C7C7CC; 
+    background: #C7C7CC;
     border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #A1A1AA; 
+    background: #A1A1AA;
 }
 
 /* --- ALERTES (Succès, Erreur, Info) --- */
@@ -268,7 +268,7 @@ section[data-testid="stSidebar"] a:hover {
 }
 
 /* --- MICRO-INTERACTION INPUTS --- */
-div[data-baseweb="input"] > div, 
+div[data-baseweb="input"] > div,
 div[data-baseweb="select"] > div {
     transition: all 0.3s ease;
 }
@@ -288,7 +288,7 @@ div[data-baseweb="select"] > div:focus-within {
 }
 
 /* On cible les divs colorées que nous avons créées (verte et rouge) */
-div[style*="background-color: #ecfdf5"], 
+div[style*="background-color: #ecfdf5"],
 div[style*="background-color: #fef2f2"] {
     animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }

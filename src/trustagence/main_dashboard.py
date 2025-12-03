@@ -13,7 +13,7 @@ from trustagence.analysis.search_by_vehicle_type import search_by_vehicle_type
 from trustagence.engineering.load_data import load_data
 
 # Unified prediction model
-from trustagence.model.cost_predictor import cost_predictor 
+from trustagence.model.cost_predictor import cost_predictor
 
 
 def get_base64_image(image_path_relative):
@@ -40,7 +40,7 @@ def configure_page():
         initial_sidebar_state="expanded",
     )
     load_css("assets/style/style.css")
-    
+
     # Hide default footer
     st.markdown("<style>footer {visibility: hidden;}</style>", unsafe_allow_html=True)
 
@@ -53,14 +53,13 @@ def display_sidebar():
         st.sidebar.error("Logo not found.")
 
     menu_selection = st.sidebar.selectbox(
-        "Navigate Sections:",
-        ["Home Page", "Analysis Hub"]
+        "Navigate Sections:", ["Home Page", "Analysis Hub"]
     )
 
     if menu_selection == "Analysis Hub":
         analysis_choice = st.sidebar.selectbox(
             "Choose a Tool:",
-            ["Select a Tool", "Analysis", "Basic Exploratory Analysis"]
+            ["Select a Tool", "Analysis", "Basic Exploratory Analysis"],
         )
         return analysis_choice
 
@@ -69,9 +68,10 @@ def display_sidebar():
 
 # --- PAGE D'ACCUEIL (DESIGN AMÉLIORÉ) ---
 
+
 def show_home_page() -> None:
     st.markdown("<br>", unsafe_allow_html=True)
-    
+
     # Hero Section avec Titre Animé
     st.markdown(
         """
@@ -80,7 +80,7 @@ def show_home_page() -> None:
                 <span class='hero-gradient-text'>Optimize Your Risk,<br>Maximize Your Trust</span>
             </h1>
             <p style='font-size: 1.25rem; color: #86868b; max-width: 750px; margin: 0 auto; font-weight: 400;'>
-                Advanced actuarial analytics and predictive modeling for precise pricing, 
+                Advanced actuarial analytics and predictive modeling for precise pricing,
                 claim severity estimation, and churn risk management.
             </p>
         </div>
@@ -100,7 +100,8 @@ def show_home_page() -> None:
                 <h4>Predictive Accuracy</h4>
                 <p>Leveraging GLM and LightGBM models to deliver scientifically backed premium and cost estimations.</p>
             </div>
-            """, unsafe_allow_html=True
+            """,
+            unsafe_allow_html=True,
         )
 
     with c2:
@@ -110,7 +111,8 @@ def show_home_page() -> None:
                 <h4>Risk Profiling</h4>
                 <p>Deep segmentation of driver behaviors and vehicle characteristics to identify profitable segments.</p>
             </div>
-            """, unsafe_allow_html=True
+            """,
+            unsafe_allow_html=True,
         )
 
     with c3:
@@ -120,7 +122,8 @@ def show_home_page() -> None:
                 <h4>Strategic Insight</h4>
                 <p>Unified dashboarding to transform raw insurance data into actionable business intelligence.</p>
             </div>
-            """, unsafe_allow_html=True
+            """,
+            unsafe_allow_html=True,
         )
 
     st.markdown("<br><br>", unsafe_allow_html=True)
@@ -163,9 +166,16 @@ def show_home_page() -> None:
 
 # --- PAGE HUB D'ANALYSE ---
 
+
 def show_analysis_hub(df: pd.DataFrame) -> None:
-    st.markdown("<h1 style='text-align: center; font-size: 2.8rem; margin-bottom: 10px;'><span class='gradient-text'>Analysis & Modeling Center</span></h1>", unsafe_allow_html=True)
-    st.markdown("<p style='text-align: center; color: #86868b; margin-bottom: 50px; font-size: 1.1rem;'>Central command for predictive intelligence and data exploration.</p>", unsafe_allow_html=True)
+    st.markdown(
+        "<h1 style='text-align: center; font-size: 2.8rem; margin-bottom: 10px;'><span class='gradient-text'>Analysis & Modeling Center</span></h1>",
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        "<p style='text-align: center; color: #86868b; margin-bottom: 50px; font-size: 1.1rem;'>Central command for predictive intelligence and data exploration.</p>",
+        unsafe_allow_html=True,
+    )
 
     col1, col2 = st.columns(2)
 
@@ -207,10 +217,13 @@ def show_analysis_hub(df: pd.DataFrame) -> None:
         )
 
     st.markdown("<br><br>", unsafe_allow_html=True)
-    st.markdown("<h3 style='text-align: center; margin-bottom: 30px; color: #333;'>Underlying Predictive Intelligence</h3>", unsafe_allow_html=True)
-    
+    st.markdown(
+        "<h3 style='text-align: center; margin-bottom: 30px; color: #333;'>Underlying Predictive Intelligence</h3>",
+        unsafe_allow_html=True,
+    )
+
     m1, m2, m3 = st.columns(3)
-    
+
     with m1:
         st.markdown(
             """
@@ -220,7 +233,8 @@ def show_analysis_hub(df: pd.DataFrame) -> None:
                     Powered by a <strong>Gamma GLM</strong> (Generalized Linear Model) with log link and BIC-optimized features for actuarially fair pricing.
                 </p>
             </div>
-            """, unsafe_allow_html=True
+            """,
+            unsafe_allow_html=True,
         )
 
     with m2:
@@ -232,7 +246,8 @@ def show_analysis_hub(df: pd.DataFrame) -> None:
                     Estimated using a <strong>Two-stage LightGBM</strong> approach (Frequency × Severity) to predict total expected cost with high precision.
                 </p>
             </div>
-            """, unsafe_allow_html=True
+            """,
+            unsafe_allow_html=True,
         )
 
     with m3:
@@ -244,7 +259,8 @@ def show_analysis_hub(df: pd.DataFrame) -> None:
                     Calculated via a <strong>Random Forest Classifier</strong> to assess the likelihood of policy lapse and inform retention strategies.
                 </p>
             </div>
-            """, unsafe_allow_html=True
+            """,
+            unsafe_allow_html=True,
         )
 
 
@@ -255,9 +271,9 @@ def show_global_analysis_page():
             <span class='hero-gradient-text'>Global Risk & Profitability Analysis</span>
         </h1>
         """,
-        unsafe_allow_html=True
+        unsafe_allow_html=True,
     )
-    
+
     st.markdown(
         """
         <div style='
@@ -279,9 +295,9 @@ def show_global_analysis_page():
             </ul>
         </div>
         """,
-        unsafe_allow_html=True
+        unsafe_allow_html=True,
     )
-    
+
     cost_predictor()
 
 
@@ -292,7 +308,7 @@ def show_base_analysis_page(df: pd.DataFrame) -> None:
             <span class='hero-gradient-text'>Exploratory Dataset Analysis</span>
         </h1>
         """,
-        unsafe_allow_html=True
+        unsafe_allow_html=True,
     )
     st.markdown("---")
 
@@ -322,6 +338,7 @@ def show_base_analysis_page(df: pd.DataFrame) -> None:
 
 
 # --- ROUTER PRINCIPAL ---
+
 
 def run_dashboard() -> None:
     configure_page()
