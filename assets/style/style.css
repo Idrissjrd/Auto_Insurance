@@ -198,3 +198,14 @@ div[data-testid="stExpander"]:hover {
     border-color: #007AFF; /* La bordure devient bleue au survol */
     cursor: pointer; /* Change le curseur pour montrer que c'est cliquable */
 }
+
+/* --- ANIMATION DES CARTES ACCUEIL --- */
+
+.home-card {
+    transition: all 0.3s ease;
+}
+
+.home-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+}
