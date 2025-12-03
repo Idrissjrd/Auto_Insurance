@@ -17,7 +17,8 @@ dependencies = [
     "pre-commit>=4.3.0",
     "matplotlib>=3.10.7",
     "plotly>=6.4.0",
-    "lightgbm"
+    "lightgbm",
+    "fonttools>=4.60.1",
 ]
 
 [dependency-groups]
