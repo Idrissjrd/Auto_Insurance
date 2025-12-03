@@ -169,3 +169,32 @@ div[data-baseweb="radio"] div[aria-checked="true"] {
 ::-webkit-scrollbar-thumb:hover {
     background: #A1A1AA; 
 }
+
+/* --- ALERTES (Succès, Erreur, Info) --- */
+div[data-baseweb="notification"] {
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border: none; /* Enlève la bordure par défaut */
+}
+
+/* Icônes dans les alertes */
+div[data-baseweb="notification"] svg {
+    height: 1.2rem;
+    width: 1.2rem;
+}
+
+/* --- ANIMATION DES EXPANDERS (BOUTONS DÉROULANTS) --- */
+
+/* État normal : on définit la vitesse de transition */
+div[data-testid="stExpander"] {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 1px solid #E5E5EA; /* Bordure discrète de base */
+}
+
+/* État survolé (Hover) : mouvement et ombre */
+div[data-testid="stExpander"]:hover {
+    transform: translateY(-4px); /* Soulève le bloc de 4 pixels vers le haut */
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1) !important; /* Ombre plus large et douce */
+    border-color: #007AFF; /* La bordure devient bleue au survol */
+    cursor: pointer; /* Change le curseur pour montrer que c'est cliquable */
+}
