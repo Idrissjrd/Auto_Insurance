@@ -209,3 +209,32 @@ div[data-testid="stExpander"]:hover {
     transform: translateY(-5px);
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
 }
+
+/* --- EFFET SUR LES MÉTRIQUES --- */
+div[data-testid="stMetric"] {
+    padding: 10px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    background-color: #F2F2F7; /* Fond gris très clair au survol du chiffre */
+}
+
+/* --- ANIMATION D'ENTRÉE GLOBALE --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.stApp {
+    animation-name: fadeInUp;
+    animation-duration: 0.8s;
+    animation-fill-mode: both;
+}
