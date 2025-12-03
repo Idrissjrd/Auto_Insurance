@@ -249,7 +249,14 @@ def show_analysis_hub(df: pd.DataFrame) -> None:
 
 
 def show_global_analysis_page():
-    st.title("Global Risk & Profitability Analysis")
+    st.markdown(
+        """
+        <h1 style='margin-bottom: 25px;'>
+            <span class='hero-gradient-text'>Global Risk & Profitability Analysis</span>
+        </h1>
+        """,
+        unsafe_allow_html=True
+    )
     
     st.markdown(
         """
@@ -279,7 +286,14 @@ def show_global_analysis_page():
 
 
 def show_base_analysis_page(df: pd.DataFrame) -> None:
-    st.title("Exploratory Dataset Analysis")
+    st.markdown(
+        """
+        <h1 style='margin-bottom: 10px;'>
+            <span class='hero-gradient-text'>Exploratory Dataset Analysis</span>
+        </h1>
+        """,
+        unsafe_allow_html=True
+    )
     st.markdown("---")
 
     menu = st.selectbox(
