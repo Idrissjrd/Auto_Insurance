@@ -331,29 +331,42 @@ def cost_predictor() -> None:
             ltv_value = None
 
         # Display of results
-        st.subheader("📊 Actuarial Risk Metrics")
+        st.markdown("---")
+        st.subheader("📊 Analysis Results")
 
-        c = st.columns(4)
-        c[0].metric("Claim Probability", f"{probability_of_claim*100:,.1f}%")
-        c[1].metric("Predicted Severity", f"€{predicted_severity:,.2f}")
-        c[2].metric("Expected Annual Cost", f"€{expected_cost:,.2f}")
-        c[3].metric(
-            "Churn Probability" if churn_probability is not None else "Churn",
-            f"{churn_probability*100:,.1f}%" if churn_probability else "N/A",
-        )
+        # 1. Expandeur : Risk Model (Sans barre de progression)
+        with st.expander("seen Actuarial Risk Metrics (Cost Model)", expanded=False):
+            c1, c2, c3 = st.columns(3)
+            with c1:
+                st.metric("Claim Probability", f"{probability_of_claim:.1%}")
+            with c2:
+                st.metric("Predicted Severity", f"€{predicted_severity:,.2f}")
+            with c3:
+                st.metric("Expected Annual Cost", f"€{expected_cost:,.2f}")
 
-        st.subheader("💰 Profitability & LTV")
-        p1, p2, p3 = st.columns(3)
-        p1.metric("Predicted Premium", f"€{proposed_premium:,.2f}")
-        p2.metric("Expected Annual Profit", f"€{pure_profit:,.2f}")
-        p3.metric(
-            "Lifetime Value (LTV)", "€{:.2f}".format(ltv_value) if ltv_value else "N/A"
-        )
+        # 2. Expandeur : Churn Model (Sans barre de progression)
+        with st.expander("seen Retention Analysis (Churn Model)", expanded=False):
+            c_churn, empty = st.columns([1, 2])
+            with c_churn:
+                churn_disp = f"{churn_probability:.1%}" if churn_probability is not None else "N/A"
+                st.metric("Churn Probability", churn_disp)
 
-        if pure_profit > 0:
-            st.success(f"✔️ Deal is profitable — Pure Profit: €{pure_profit:,.2f}")
-        else:
-            st.error(f"❌ Deal is NOT profitable — Expected loss: €{-pure_profit:,.2f}")
+        # 3. Expandeur : Financial Model
+        with st.expander("seen Profitability & Financials", expanded=False):
+            p1, p2, p3 = st.columns(3)
+            with p1:
+                st.metric("Predicted Premium", f"€{proposed_premium:,.2f}")
+            with p2:
+                st.metric("Expected Annual Profit", f"€{pure_profit:,.2f}")
+            with p3:
+                ltv_disp = "€{:.2f}".format(ltv_value) if ltv_value else "N/A"
+                st.metric("Lifetime Value (LTV)", ltv_disp)
 
+        # 4. Expandeur : Verdict Final (Caché par défaut)
+        with st.expander("seen Final Decision", expanded=False):
+            if pure_profit > 0:
+                st.success(f"✔️ Deal is profitable — Pure Profit: €{pure_profit:,.2f}")
+            else:
+                st.error(f"❌ Deal is NOT profitable — Expected loss: €{-pure_profit:,.2f}")
     except Exception as e:
         st.error(f"Error during prediction: {e}")
