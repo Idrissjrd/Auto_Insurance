@@ -99,3 +99,26 @@ div[data-testid="stMetricLabel"] {
 section[data-testid="stSidebar"] {
     background-color: #F2F2F7;
 } 
+
+/* --- INPUTS & SELECTBOX --- */
+/* Cible les champs de texte, nombres et listes déroulantes */
+div[data-baseweb="input"] > div,
+div[data-baseweb="select"] > div {
+    background-color: #FFFFFF;
+    border-radius: 8px !important;
+    border: 1px solid #E5E5EA !important;
+    transition: box-shadow 0.2s;
+}
+
+/* Effet au survol (Hover) */
+div[data-baseweb="input"] > div:hover,
+div[data-baseweb="select"] > div:hover {
+    border-color: #007AFF !important;
+}
+
+/* Effet quand on écrit dedans (Focus) */
+div[data-baseweb="input"] > div:focus-within,
+div[data-baseweb="select"] > div:focus-within {
+    border-color: #007AFF !important;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1) !important;
+}
