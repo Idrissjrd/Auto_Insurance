@@ -139,3 +139,14 @@ div[data-baseweb="slider"] div[style*="background-color: rgb(255, 75, 75)"] {
 div[data-baseweb="slider"] div[style*="background-color: rgb(240, 242, 246)"] {
     background-color: #E5E5EA !important;
 }
+
+/* --- RADIO BUTTONS --- */
+div[data-baseweb="radio"] {
+    gap: 10px; /* Espace entre les options */
+}
+
+/* Le cercle du bouton radio */
+div[data-baseweb="radio"] div[aria-checked="true"] {
+    background-color: #007AFF !important; /* Cercle intérieur bleu */
+    border-color: #007AFF !important;
+}
