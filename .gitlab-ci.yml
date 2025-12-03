@@ -49,4 +49,4 @@ security-audit:
     - python -m uv run python -m pip install -U pip-audit
   script:
     # --fix option to automatically upgrade vulnerable packages
-    - python -m uv run pip-audit --fix
+    - python -m uv run pip-audit
