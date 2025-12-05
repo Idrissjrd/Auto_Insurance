@@ -5,11 +5,11 @@ to predict the variable ‘premium’ (annual insurance premium paid by the cust
 based on their characteristics (driver, vehicle, contract, etc.).
 
 Pipeline:
-    1️⃣ Loading via engineering()
-    2️⃣ Preprocessing via preprocess_data_for_modeling()
-    3️⃣ Standardization and log transformation
-    4️⃣ Lasso + Cross-validation (λ.min)
-    5️⃣ Analysis of non-zero coefficients
+    1- Loading via engineering()
+    2- Preprocessing via preprocess_data_for_modeling()
+    3- Standardization and log transformation
+    4- Lasso + Cross-validation (λ.min)
+    5-Analysis of non-zero coefficients
 """
 
 import numpy as np
@@ -21,16 +21,13 @@ from pathlib import Path
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LassoCV, lasso_path
 
+from trustagence.model_work.preprocessing import preprocess_data_for_modeling
+from trustagence.engineering.data_management import data_management
+
 ROOT_DIR = str(Path(__file__).resolve().parents[3])
 if ROOT_DIR not in sys.path:
     sys.path.append(ROOT_DIR)
 
-try:
-    from trustagence.engineering.engineering import engineering
-    from trustagence.model_work.preprocessing import preprocess_data_for_modeling
-except ImportError as e:
-    print(f"❌ Import error : {e}")
-    sys.exit(1)
 
 TARGET = "premium"
 CV_FOLDS = 10
@@ -94,13 +91,13 @@ def main():
 
     print("--- Démarrage du processus LASSO (premium) ---")
 
-    print("1️⃣  Chargement des données via engineering() ...")
-    base_df = engineering()
+    print("  Chargement des données via engineering() ...")
+    base_df = data_management()
     if base_df is None or base_df.empty:
         print("❌ Aucune donnée chargée. Arrêt.")
         return
 
-    print("2️⃣  Prétraitement avec preprocess_data_for_modeling() ...")
+    print("  Prétraitement avec preprocess_data_for_modeling() ...")
     X_processed, y_target = preprocess_data_for_modeling(base_df, target_column=TARGET)
     if X_processed is None or X_processed.empty or y_target.empty:
         print("❌ Données prétraitées invalides.")
@@ -109,22 +106,22 @@ def main():
     print(f"\nDistribution de {TARGET} :")
     print(y_target.describe(percentiles=[0.25, 0.5, 0.75, 0.9, 0.99]))
 
-    print("3️⃣  Transformation log(1 + y) pour stabiliser les montants ...")
+    print("  Transformation log(1 + y) pour stabiliser les montants ...")
     y_log = np.log1p(y_target)
 
-    print("4️⃣  Standardisation des features ...")
+    print("  Standardisation des features ...")
     scaler = StandardScaler(with_mean=False)
     X_scaled = scaler.fit_transform(X_processed)
 
-    print("5️⃣  Entraînement du modèle LASSO (log-premium) ...")
+    print("  Entraînement du modèle LASSO (log-premium) ...")
     model = run_lasso(X_scaled, y_log)
 
-    print("\n6️⃣  Coefficients non nuls :")
+    print("\n Coefficients non nuls :")
     coef_series = pd.Series(model.coef_, index=X_processed.columns)
     non_zero = coef_series[coef_series != 0].sort_values(key=np.abs, ascending=False)
     print(non_zero.head(30))
 
-    print("\n7️⃣  Évaluation rapide (train) ...")
+    print("\n  Évaluation rapide (train) ...")
     y_pred_log = model.predict(X_scaled)
     y_pred = np.expm1(y_pred_log)
     rmse = np.sqrt(((y_target - y_pred) ** 2).mean())

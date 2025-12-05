@@ -16,16 +16,14 @@ from pathlib import Path
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LassoCV, lasso_path
 
+from trustagence.model_work.preprocessing import preprocess_data_for_modeling
+from trustagence.engineering.data_management import data_management
+
+
 ROOT_DIR = str(Path(__file__).resolve().parents[3])
 if ROOT_DIR not in sys.path:
     sys.path.append(ROOT_DIR)
 
-try:
-    from trustagence.engineering.engineering import engineering
-    from trustagence.model_work.preprocessing import preprocess_data_for_modeling
-except ImportError as e:
-    print(f"❌ Import error : {e}")
-    sys.exit(1)
 
 TARGET = "cost_claims_year"
 CV_FOLDS = 10
@@ -88,13 +86,13 @@ def main():
 
     print("--- Start of the LASSO process (cost_claims_year) ---")
 
-    print("1️⃣  Loading the data ...")
-    base_df = engineering()
+    print("  Loading the data ...")
+    base_df = data_management()
     if base_df is None or base_df.empty:
         print("❌ No data loaded. Exiting.")
         return
 
-    print("2️⃣  Preprocessing with preprocess_data_for_modeling() ...")
+    print(" Preprocessing with preprocess_data_for_modeling() ...")
     X_processed, y_target = preprocess_data_for_modeling(base_df, target_column=TARGET)
     if X_processed is None or X_processed.empty or y_target.empty:
         print("❌ Preprocessing failed. Exiting.")
@@ -103,22 +101,22 @@ def main():
     print(f"\nDistribution initiale de {TARGET} :")
     print(y_target.describe(percentiles=[0.25, 0.5, 0.75, 0.9, 0.99]))
 
-    print("3️⃣  Transformation log(1 + y) to correct asymmetry ...")
+    print("  Transformation log(1 + y) to correct asymmetry ...")
     y_log = np.log1p(y_target)
 
-    print("4️⃣  Standardisation of features ...")
+    print(" Standardisation of features ...")
     scaler = StandardScaler(with_mean=False)
     X_scaled = scaler.fit_transform(X_processed)
 
-    print("5️⃣  LASSO model training (log-cost_claims_year) ...")
+    print(" LASSO model training (log-cost_claims_year) ...")
     model = run_lasso(X_scaled, y_log)
 
-    print("\n6️⃣  Coefficients that are not zero :")
+    print("\n  Coefficients that are not zero :")
     coef_series = pd.Series(model.coef_, index=X_processed.columns)
     non_zero = coef_series[coef_series != 0].sort_values(key=np.abs, ascending=False)
     print(non_zero.head(30))
 
-    print("\n7️⃣  Reverse conversion (log → euros) and valuation ...")
+    print("\n Reverse conversion (log → euros) and valuation ...")
     y_pred_log = model.predict(X_scaled)
     y_pred = np.expm1(y_pred_log)
 
