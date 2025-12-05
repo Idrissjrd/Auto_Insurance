@@ -4,7 +4,6 @@ Two-stage Claim Model (LightGBM)
 2) Severity of claims if occurred
 """
 
-import sys
 import joblib
 import numpy as np
 from pathlib import Path
@@ -12,13 +11,9 @@ from pathlib import Path
 from lightgbm import LGBMClassifier, LGBMRegressor
 from sklearn.metrics import roc_auc_score, mean_squared_error, mean_absolute_error
 
-try:
-    from trustagence.engineering.load_data import load_data
-    from trustagence.model_work.preprocessing import preprocess_data_for_modeling
-except ImportError as e:
-    print(f"❌ Project import failed: {e}")
-    print(f"Details: {e}")
-    sys.exit(1)
+from trustagence.engineering.load_data import load_data
+from trustagence.model_work.preprocessing import preprocess_data_for_modeling
+
 
 # CONFIG
 TARGET = "cost_claims_year"

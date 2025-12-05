@@ -7,18 +7,12 @@ data is used.
 
 import pandas as pd
 from datetime import datetime
-import sys
 
-try:
-    from sklearn.model_selection import train_test_split
-    from sklearn.preprocessing import StandardScaler, OneHotEncoder
-    from sklearn.compose import ColumnTransformer
-    from sklearn.impute import SimpleImputer
-    from sklearn.pipeline import Pipeline
-except ImportError:
-    print("Error in preprocessing.py: Could not import sklearn.")
-    print("Please ensure scikit-learn is installed in your .venv")
-    sys.exit(1)
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
 
 
 def preprocess_data_for_modeling(

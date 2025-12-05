@@ -7,18 +7,12 @@ import pandas as pd
 import numpy as np
 import sys
 from pathlib import Path
+from trustagence.model_work.preprocessing import preprocess_data_for_modeling
 
 
 ROOT_DIR = str(Path(__file__).resolve().parents[3])
 if ROOT_DIR not in sys.path:
     sys.path.append(ROOT_DIR)
-
-
-try:
-    from trustagence.model_work.preprocessing import preprocess_data_for_modeling
-except ImportError as e:
-    print(f"Error: Could not import preprocessing module. {e}")
-    sys.exit(1)
 
 
 class TestPreprocessing(unittest.TestCase):

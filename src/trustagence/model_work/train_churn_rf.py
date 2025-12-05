@@ -5,34 +5,19 @@ predict the probability of a customer lapsing (churning).
 """
 
 import pandas as pd
-import sys
 import joblib
 from pathlib import Path
 
-try:
-    from sklearn.ensemble import RandomForestClassifier
-    from sklearn.metrics import (
-        classification_report,
-        confusion_matrix,
-        roc_auc_score,
-        roc_curve,
-    )
-    import matplotlib.pyplot as plt
-except ImportError:
-    print("Error: Could not import sklearn. Please ensure scikit-learn is installed.")
-    sys.exit(1)
-
-
-try:
-    from trustagence.engineering.load_data import load_data
-    from trustagence.model_work.preprocessing import preprocess_data_for_modeling
-
-except ImportError as e:
-    print(
-        "Error: Could not import necessary modules. Make sure all __init__.py files are present."
-    )
-    print(f"Details: {e}")
-    sys.exit(1)
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import (
+    classification_report,
+    confusion_matrix,
+    roc_auc_score,
+    roc_curve,
+)
+import matplotlib.pyplot as plt
+from trustagence.engineering.load_data import load_data
+from trustagence.model_work.preprocessing import preprocess_data_for_modeling
 
 
 MODELS_DOCS_DIR = Path.cwd() / "src" / "trustagence" / "models_docs"
