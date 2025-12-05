@@ -8,7 +8,7 @@ import io
 import zipfile
 
 
-def engineering() -> pd.DataFrame:
+def data_management() -> pd.DataFrame:
     """
     This function has for objective to take the data from the website and to transform them into a useful
     data set where we will be able to use all of the columns to do some analysis and forecast with mathematical methods.
