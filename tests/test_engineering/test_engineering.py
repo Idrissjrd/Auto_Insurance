@@ -3,7 +3,7 @@ from datetime import date
 
 import pandas as pd
 
-from src.trustagence.engineering.engineering import engineering
+from src.trustagence.engineering.data_management import data_management
 
 
 class TestEngineering(unittest.TestCase):
@@ -11,7 +11,7 @@ class TestEngineering(unittest.TestCase):
 
     def test_returns_dataframe(self):
         """Check if the functions give an dataframe as output"""
-        data = engineering()
+        data = data_management()
 
         expected_output = pd.DataFrame
         result = isinstance(data, expected_output)
@@ -20,7 +20,7 @@ class TestEngineering(unittest.TestCase):
 
     def test_column_names_are_lowercase(self):
         """Check if columns are in lower srting"""
-        data = engineering()
+        data = data_management()
 
         columns = list(data.columns)
         expected_output = [col.lower() for col in columns]
@@ -31,7 +31,7 @@ class TestEngineering(unittest.TestCase):
         """
         Check if date columns are in datetime type
         """
-        data = engineering()
+        data = data_management()
 
         date_columns = [
             "date_start_contract",
@@ -63,7 +63,7 @@ class TestEngineering(unittest.TestCase):
         """
         Check if type_fuel only takes value 0,1 and 2.
         """
-        data = engineering()
+        data = data_management()
 
         if "type_fuel" in data.columns:
             unique_values = set(data["type_fuel"].dropna().unique().tolist())
@@ -76,7 +76,7 @@ class TestEngineering(unittest.TestCase):
 
     def test_no_empty_dataframe(self):
         """Check if the dataframe is empty"""
-        data = engineering()
+        data = data_management()
 
         expected_output_non_empty = True
         result_non_empty = (data.shape[0] > 0) and (data.shape[1] > 0)

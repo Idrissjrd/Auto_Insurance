@@ -11,29 +11,14 @@ import sys
 import numpy as np
 from pathlib import Path
 
-try:
-    from sklearn.metrics import mean_squared_error, r2_score  # Import R-squared
-except ImportError:
-    print(
-        "Error: Could not import sklearn.metrics. Please ensure scikit-learn is installed."
-    )
-    sys.exit(1)
+from sklearn.metrics import mean_squared_error, r2_score  # Import R-squared
 
+from trustagence.engineering.data_management import data_management
+from trustagence.model_work.preprocessing import preprocess_data_for_modeling
 
 ROOT_DIR = str(Path(__file__).resolve().parents[3])
 if ROOT_DIR not in sys.path:
     sys.path.append(ROOT_DIR)
-
-
-try:
-    from trustagence.engineering.engineering import engineering
-    from trustagence.model_work.preprocessing import preprocess_data_for_modeling
-except ImportError as e:
-    print(
-        "Error: Could not import necessary modules. Make sure all __init__.py files are present."
-    )
-    print(f"Details: {e}")
-    sys.exit(1)
 
 
 def perform_bic_selection(X, y):
@@ -112,7 +97,7 @@ def main():
 
     # 1. Load base data from the web
     print("Step 1: Loading base data via engineering()...")
-    base_df = engineering()
+    base_df = data_management()
     if base_df is None or base_df.empty:
         print("❌ Failed to load base data. Exiting.")
         return

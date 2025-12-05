@@ -4,7 +4,7 @@ This module contains functions to load and preprocess the vehicle insurance data
 
 import pandas as pd
 import streamlit as st
-from trustagence.engineering.engineering import engineering
+from trustagence.engineering.data_management import data_management
 
 
 @st.cache_data
@@ -17,7 +17,7 @@ def load_data() -> pd.DataFrame:
     # Method to loads the data with the new file engineering (we do not have to download the data now
     # and if the wesite wants to add new row to their data, the project will follow the changes)
     try:
-        data = engineering()
+        data = data_management()
     except FileNotFoundError:
         st.error("❌ File not found: the data are maybe delated ")
         return pd.DataFrame()

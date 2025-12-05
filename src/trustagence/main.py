@@ -5,11 +5,11 @@ This file serves as the single entry point for the full Streamlit app.
 
 To launch the dashboard, run:
 
-    streamlit run src/main_py.py
+    streamlit run src/main.py
 """
 
-from trustagence.main_dashboard import run_dashboard  # type: ignore
+from .main_dashboard import run_dashboard  # type: ignore
 
 
-if __name__ == "__main__":
+def main():
     run_dashboard()

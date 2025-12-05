@@ -7,7 +7,6 @@ It automatically fetches the Proposed Premium from the premium_predictor model,
 and now includes a prediction for Policy Lapse Risk (Churn) and LTV.
 """
 
-from __future__ import annotations
 from pathlib import Path
 import re
 import joblib

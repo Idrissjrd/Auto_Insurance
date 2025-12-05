@@ -362,3 +362,6 @@ def run_dashboard() -> None:
         show_base_analysis_page(df)
     else:
         show_home_page()
+
+
+run_dashboard()

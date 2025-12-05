@@ -2,8 +2,6 @@
 This module implements a Streamlit web page for predicting
 """
 
-from __future__ import annotations
-
 from pathlib import Path
 
 import joblib  # type: ignore

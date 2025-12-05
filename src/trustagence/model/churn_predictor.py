@@ -5,7 +5,6 @@ is imported by main_dashboard.py to display the interactive
 churn prediction interface.
 """
 
-from __future__ import annotations
 from pathlib import Path
 import joblib  # type: ignore
 import pandas as pd
